@@ -33,8 +33,13 @@ test.describe('Badge count with URL filters', () => {
    * popup is configured from a separate extension tab.
    */
   test('badge shows header count only when active tab matches URL filter', async ({ context, extensionId }) => {
+    const matchingUrl = 'https://example.com/';
+    const nonMatchingUrl = 'https://example.org/';
     const sitePage = await context.newPage();
-    await sitePage.goto('https://example.com/', { waitUntil: 'domcontentloaded' });
+    for (const url of [matchingUrl, nonMatchingUrl]) {
+      await sitePage.route(url, route => route.fulfill({ contentType: 'text/html', body: '<title>Badge test</title>' }));
+    }
+    await sitePage.goto(nonMatchingUrl);
 
     const popupPage = await context.newPage();
     await popupPage.goto(`chrome-extension://${extensionId}/popup.html`);
@@ -62,15 +67,20 @@ test.describe('Badge count with URL filters', () => {
     await urlFilterInput.fill('https://example.com/*');
     await expect(urlFilterInput).toHaveValue('https://example.com/*');
 
+    // Do not close the popup until the filter is persisted for the background worker.
+    await popupPage.reload();
+    await popupPage.getByRole('tab', { name: 'URL Filters' }).click();
+    await expect(urlFilterInput).toHaveValue('https://example.com/*');
+
     await popupPage.close();
     await sitePage.bringToFront();
-    await sitePage.waitForLoadState('domcontentloaded');
+    await sitePage.goto(matchingUrl);
 
     await expect
       .poll(async () => getActionBadgeText(context), { timeout: 15000, intervals: [200, 400, 600] })
       .toBe('2');
 
-    await sitePage.goto('https://example.org/', { waitUntil: 'load' });
+    await sitePage.goto(nonMatchingUrl);
 
     await expect.poll(async () => getActionBadgeText(context), { timeout: 15000, intervals: [200, 400, 600] }).toBe('');
 
