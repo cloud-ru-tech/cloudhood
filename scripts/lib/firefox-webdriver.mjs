@@ -129,7 +129,9 @@ export async function launchFirefoxAddon({ addonDir, headless = true, viewport }
   }
 
   const geckodriver = await resolveGeckodriverBinary();
-  const service = new ServiceBuilder(geckodriver).addArguments('--allow-system-access');
+  const service = new ServiceBuilder(geckodriver)
+    .addArguments('--allow-system-access')
+    .setEnvironment({ ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1' });
   const driver = await new Builder()
     .forBrowser('firefox')
     .setFirefoxOptions(options)
