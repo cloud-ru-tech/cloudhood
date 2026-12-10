@@ -34,50 +34,50 @@ importers:
   .:
     dependencies:
       '@cloud-ru/ds-button':
-        specifier: 1.0.10
-        version: 1.0.10(react@18.3.1)
+        specifier: 1.1.1
+        version: 1.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-counter':
-        specifier: 1.0.8
-        version: 1.0.8(react@18.3.1)
+        specifier: 1.0.9
+        version: 1.0.9(react@18.3.1)
       '@cloud-ru/ds-divider':
-        specifier: 1.0.7
-        version: 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-dropzone':
         specifier: 1.0.8
         version: 1.0.8(react@18.3.1)
+      '@cloud-ru/ds-dropzone':
+        specifier: 1.0.9
+        version: 1.0.9(react@18.3.1)
       '@cloud-ru/ds-fields':
-        specifier: 3.1.5
-        version: 3.1.5(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 3.1.8
+        version: 3.1.8(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-figma-variables':
         specifier: 3.1.5
         version: 3.1.5
       '@cloud-ru/ds-icons':
-        specifier: 1.8.1
-        version: 1.8.1(react@18.3.1)
+        specifier: 1.8.2
+        version: 1.8.2(react@18.3.1)
       '@cloud-ru/ds-list':
-        specifier: 3.2.4
-        version: 3.2.4(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 3.2.7
+        version: 3.2.7(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-modal':
-        specifier: 2.2.6
-        version: 2.2.6(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 2.2.8
+        version: 2.2.8(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-tabs':
-        specifier: 2.0.13
-        version: 2.0.13(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 2.0.15
+        version: 2.0.15(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-theme':
         specifier: 2.1.0
         version: 2.1.0
       '@cloud-ru/ds-toaster':
-        specifier: 1.1.12
-        version: 1.1.12(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 1.1.18
+        version: 1.1.18(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-toggles':
-        specifier: 1.1.20
-        version: 1.1.20(@types/react@18.3.1)(react@18.3.1)
+        specifier: 1.1.21
+        version: 1.1.21(@types/react@18.3.1)(react@18.3.1)
       '@cloud-ru/ds-tooltip':
-        specifier: 1.0.23
-        version: 1.0.23(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 1.0.24
+        version: 1.0.24(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-truncate-string':
-        specifier: 1.1.0
-        version: 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        specifier: 1.1.1
+        version: 1.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-typography':
         specifier: 1.0.3
         version: 1.0.3
@@ -111,28 +111,28 @@ importers:
     devDependencies:
       '@cloud-ru/eslint-config':
         specifier: 3.3.0
-        version: 3.3.0(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3))(prettier@3.10.1)(typescript@6.0.3)(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)))
+        version: 3.3.0(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3))(prettier@3.10.2)(typescript@6.0.3)(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)))
       '@cloud-ru/ft-config-commit-message':
         specifier: 1.1.3
         version: 1.1.3(typescript@6.0.3)
       '@cloud-ru/ft-config-lint-staged':
         specifier: 1.3.0
-        version: 1.3.0(eslint@9.39.5)(prettier@3.10.1)
+        version: 1.3.0(eslint@9.39.5)(prettier@3.10.2)
       '@cloud-ru/ft-config-stylelint':
         specifier: 3.1.3
         version: 3.1.3(postcss@8.5.28)(typescript@6.0.3)
       '@cloud-ru/ft-config-vitest':
         specifier: 1.3.7
-        version: 1.3.7(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
+        version: 1.3.7(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
       '@crxjs/vite-plugin':
         specifier: ^3.0.0
-        version: 3.0.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
+        version: 3.0.0(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
       '@eslint/compat':
         specifier: 2.1.1
         version: 2.1.1(eslint@9.39.5)
       '@playwright/test':
-        specifier: 1.65.1
-        version: 1.65.1
+        specifier: 1.65.2
+        version: 1.65.2
       '@svgr/webpack':
         specifier: 8.1.0
         version: 8.1.0(typescript@6.0.3)
@@ -156,13 +156,13 @@ importers:
         version: 8.18.2
       '@vitejs/plugin-react':
         specifier: ^6.0.2
-        version: 6.3.1(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
+        version: 6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
       concurrently:
-        specifier: 10.0.7
-        version: 10.0.7
+        specifier: 10.1.0
+        version: 10.1.0
       eslint-plugin-effector:
-        specifier: 0.19.0
-        version: 0.19.0(eslint@9.39.5)(typescript@6.0.3)
+        specifier: 0.20.0
+        version: 0.20.0(eslint@9.39.5)(typescript@6.0.3)
       fs-extra:
         specifier: 11.4.1
         version: 11.4.1
@@ -185,8 +185,8 @@ importers:
         specifier: 0.7.4
         version: 0.7.4(postcss@8.5.28)
       prettier:
-        specifier: 3.10.1
-        version: 3.10.1
+        specifier: 3.10.2
+        version: 3.10.2
       selenium-webdriver:
         specifier: 4.54.0
         version: 4.54.0
@@ -197,14 +197,14 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
       vite:
-        specifier: 8.4.0
-        version: 8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
+        specifier: 8.4.1
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
       vite-plugin-svgr:
         specifier: 5.2.0
-        version: 5.2.0(rollup@4.60.1)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
+        version: 5.2.0(rollup@4.60.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
       vite-tsconfig-paths:
         specifier: 6.1.1
-        version: 6.1.1(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
+        version: 6.1.1(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
       webextension-polyfill:
         specifier: 0.12.0
         version: 0.12.0
@@ -869,143 +869,156 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cloud-ru/ds-adaptive@1.0.7':
-    resolution: {integrity: sha512-GlKNzvIWGDiqqkZDIJH3RRZjwKpVx/NHd8unEf8JW7t+eDXHucM6sMda6MudWXLV6CRk0Csg/YpCdvS+meVNKQ==}
+  '@cloud-ru/ds-adaptive@1.0.9':
+    resolution: {integrity: sha512-CxOgMFnlLS2lpJpmaB7YQq5owMMJkU+FiVtGr5OTsBOMhujxUFYN7jZ7B/T8kVaawqY95c3yhFa7CIfJYsGPJw==}
 
-  '@cloud-ru/ds-bottom-sheet@2.3.7':
-    resolution: {integrity: sha512-BMZeEZQdgVuWGjUfdB4CtwB79wnB/rLiX19lbvIrl+SfzNkF0Lpha/wvvfAx0GZLeyGzwdGe2SKdDznk0RBEvQ==}
+  '@cloud-ru/ds-bottom-sheet@2.3.9':
+    resolution: {integrity: sha512-Ht0pcqVWQRoR+xvtvbb+3v4LGFeL2BC4f3aST+LdoCacnF+MNkOrrp4GS8cEWXRS3rPffTCAr8+icCfc864fcw==}
 
-  '@cloud-ru/ds-button@1.0.10':
-    resolution: {integrity: sha512-12FjJ0xoprx2L51sBdtmdDwvmQmDZ3JERl1CKGqL9DwS1Y9wVzwE+pcPuBhSX1reSJ9bZbAtjMe8+luIE+wp/g==}
+  '@cloud-ru/ds-button@1.1.1':
+    resolution: {integrity: sha512-wpAHpcO65MMAD8hK4LWJT59nkSt9maD7XerxYQh3E0/EBgXDrsheT7Lqa4ERlVGpGWo+KJsZ43gvpZTrpKZG2Q==}
 
-  '@cloud-ru/ds-button@1.1.0':
-    resolution: {integrity: sha512-Dp0Sn1xlJ1VOCe8bXSTOwE63aHfC8GGh0lrZNUBzvSRupb5/2GYKA7evYnAxwmzSI/LytM+taGCLEPSi+poJtQ==}
+  '@cloud-ru/ds-button@1.1.2':
+    resolution: {integrity: sha512-xkn/5oKNzIN2KKb3mtwFXg5zjJrYgMn7vhE1C9e3sqBt/Pa0ivaXLr6MHul5rxcwTTCI67gWwW0gZMv3HUN1VA==}
 
-  '@cloud-ru/ds-calendar@1.1.34':
-    resolution: {integrity: sha512-mfrba65huc5zNjAvhsuVEkDdTwNfL1CxbkI7N54UUGmKyblIz2MVFullf6hrjrgGf/J/lMqYCYCiINL9DJlQXw==}
+  '@cloud-ru/ds-calendar@1.1.36':
+    resolution: {integrity: sha512-0rHC7qLrvSKCANj8XLGJDeYbAbsoA53ep+2zPmY/aFwBo/hcsWHiXHAnxplMYRfPB7pkiWcFFE61q49zxdqmbA==}
 
-  '@cloud-ru/ds-color-picker@1.0.31':
-    resolution: {integrity: sha512-nW2b5MP8e9U3fpFHphliAU2DQiERZT0flPCOlLhOXyO4AJ0hbq5Hp84xZV4nO13xF0e4xL3fcWbWaF/WoN94nw==}
+  '@cloud-ru/ds-color-picker@1.0.33':
+    resolution: {integrity: sha512-eVbqK1xFf9XX1tC0WaUADiNWAXymM+ivlLtDx3pQNlcejzCoAJFrXEUpfuayMOH1jXYH0OQrlCX9MDxLEscCaA==}
 
   '@cloud-ru/ds-context-kit@1.0.0':
     resolution: {integrity: sha512-PVbduXpEdN9cWt57J2phQrONw65N7HMgIfNcZ2i8u8F3MNRXyI/hiJNUIY0A8SHMKzS6FRMkz82OLnLa7zNvyg==}
 
-  '@cloud-ru/ds-counter@1.0.8':
-    resolution: {integrity: sha512-CgyNDcAc1huCmVHnvOipEZxcHV+Rwb37rM1HZrwxjzylmswTFdev7ZI+OJKEAAblk5ONhYicK5M11S+egw4RzQ==}
+  '@cloud-ru/ds-counter@1.0.9':
+    resolution: {integrity: sha512-3EcF7mNbfFPaifavu/O4Jscg6oAFJ1NWW2PVFuVXsOAUCGozsOF7dkQ44ShfuQEr1QFI7Nkl00Qg8LA17Aj5Dw==}
 
-  '@cloud-ru/ds-divider@1.0.7':
-    resolution: {integrity: sha512-sAjTcKMObrTQ1c7p6FqPJYsFizYCPfDCxBMWBySx/0VFz48+vJqpZY6T2Ds+aay40rscRea5m1d62rp0xUYTUg==}
+  '@cloud-ru/ds-divider@1.0.8':
+    resolution: {integrity: sha512-VpBaYvDW9ZCKU5G5sah3wu59GdBZb8rizuaLnyPnDLa+JGEQ+QmONiGKsUQ2gZUL3A2bP68JoxG69FiKCF3mBA==}
 
-  '@cloud-ru/ds-drag-and-drop@1.1.8':
-    resolution: {integrity: sha512-O327MKq/MSEX/wUeEe5u+Q9Zx7JjOkPLtmKFyf+ewCTzf0gTwl/CsPqof1HF90A8ygH/faGnNaiPRXZGP0OB3g==}
+  '@cloud-ru/ds-drag-and-drop@1.1.9':
+    resolution: {integrity: sha512-XsgiZ93yrZID2sJK7KjyO7xuem33OfUZ4Ap0d2hhsCFHEvdku1ne+Kd+NUXGkKZ0mDi8LBLoWqXS7zkhelk/eg==}
 
-  '@cloud-ru/ds-dropdown@1.2.11':
-    resolution: {integrity: sha512-1dDHL/xJc7fxX9/wP5nH15RWeers1hfVLWVdep/OXT4V9DKUH5Whn9YircLFTiSbzP+WEe8Y8txTkwd3WTEYeA==}
+  '@cloud-ru/ds-dropdown@1.2.13':
+    resolution: {integrity: sha512-H47yI2FSpDKXuL49CB5jneKgWXzGi9taHP9fvXQZrvsCnuZW6sQuoK/y9MLjImdmv6cfteh0g+i31Vy9e/bS+w==}
     peerDependencies:
       '@cloud-ru/ds-locale': ^1.0.0
 
-  '@cloud-ru/ds-dropzone@1.0.8':
-    resolution: {integrity: sha512-08JMJcNtXh2BHcMd2836BICM+o3FCraN6MuikzTZihI8VDnjieOyoAg4zilxvhruE91PeID4TBYdYPOXcma8iw==}
+  '@cloud-ru/ds-dropzone@1.0.9':
+    resolution: {integrity: sha512-UTCU04AeGHjRKK7iFInEWkZrwoOOc0LMu1vWOuyWLOEol+4gP2L9UFDjv9zF4SlmGp15uvUgZxwoYHfrgHm94w==}
 
-  '@cloud-ru/ds-field-decorator@1.1.17':
-    resolution: {integrity: sha512-QiEITuWd7XMaYL/h9nR58vPqXUiK+LsEho8DbUCpadpJBtMH1bgKQx8FdegqQpPIxh40hvOX5TKjsb8aBw2S4A==}
+  '@cloud-ru/ds-field-decorator@1.1.19':
+    resolution: {integrity: sha512-FNsyovhymKSH6JA56+7tagkzDFfqzm3v4YisJcY4E95XavlVUAeIVflwtfJXNY3TTgpw3LPtGc7hRepelfBhRw==}
 
-  '@cloud-ru/ds-fields@3.1.5':
-    resolution: {integrity: sha512-zymf7StDusCUZ9D7Z+wVznMiMV65NKU9Wvq1901RaE8uYurWmcLRV4TxVHMFAnLeq0z3G7tOuUKf6Gg+rppgjg==}
+  '@cloud-ru/ds-fields@3.1.8':
+    resolution: {integrity: sha512-Res/kDpJdfQ9MAc6JukR8Nbg33U+q6ReNYTZpsL/edBHX4WbrU5UNbgXKNuQxWAj5EFBw3GqKwG534y5l4nE9g==}
 
   '@cloud-ru/ds-figma-variables@3.1.5':
     resolution: {integrity: sha512-bbEySvb+7EGfVWHJgo9P+4cG2Ir8HEv3rUcRIXU5ROnbLDP9yqGU/uVgWcgtdBFlYLEmOEpJvTMYScQ6hjlNWA==}
 
-  '@cloud-ru/ds-icon-predefined@1.0.8':
-    resolution: {integrity: sha512-lRptr0rkPFX43mBMRbtNTJhhEwt49rFYYk3uWo0T7UnXSDj7gxaXl7a4FtyieW59+74fS64Jr2mZ/2wDStvIWw==}
+  '@cloud-ru/ds-icon-predefined@1.0.9':
+    resolution: {integrity: sha512-N6Z3Ipv+Tr68jlrteUrpzEkYBWeXPA3qC5TT4+hShgPxastW5vAfdJngyGugrGN92WsBEyWOfMIJ+OnWzK/xjg==}
 
-  '@cloud-ru/ds-icons@1.8.1':
-    resolution: {integrity: sha512-slql3aEmwyAlXnMh+PUkTe9F/YqhNMjywuvxWkOxNy0Y3ptEeoj+2CytFcNnOu+zeAF2P3qoKOOsK8zjqpk3Aw==}
+  '@cloud-ru/ds-icons@1.8.2':
+    resolution: {integrity: sha512-2bK91KevM6W8G/7Ml7MFH3imyHpHetYAKV243rULDc86IvwnxW3xWh1OXuKHvtbj+0hnhBFoNJEzlka2cG0Qxw==}
     hasBin: true
 
-  '@cloud-ru/ds-info-block@1.0.8':
-    resolution: {integrity: sha512-tXZk2YPkGbaXgN8eLkIXqt8PruFGC/+sZwnif4zoVaTZR23irdIFgaRm9MdB61OuACJTp/sx1jPr48TfWJ85UA==}
+  '@cloud-ru/ds-icons@2.0.0':
+    resolution: {integrity: sha512-puFsV91JvFdmEdV5k7ZhHEkWb2mWTDgZnvhnrXz8j7qSD2Hm/O+ZZuuKD3V9VLBrqtuiapiB4VeeDaPeKsb6Fw==}
+    hasBin: true
 
-  '@cloud-ru/ds-input-private@1.0.22':
-    resolution: {integrity: sha512-L3lIS1BsHKao/8J9gksH+7l7C0ajBPa/yuU6M6PEbtOuMULmhXM+3rIN3him2XB09yHCqjcpfNpqE2QAxNJ/mQ==}
+  '@cloud-ru/ds-info-block@1.0.9':
+    resolution: {integrity: sha512-ZWy8yhtbop2F69T4sbKpMJZ02+p9nSz77rkfUuew0E411hD/Ab5kui+fCr3Jq8L3963uliD4Ou+FVl8QtyvoTA==}
 
-  '@cloud-ru/ds-link@1.0.26':
-    resolution: {integrity: sha512-bs8vRPy6D+KMgAozUnOod+0lUmRZNdVAybqtclJqocGsipKh78YVJav3JbYz2tRLRNhO0GA+//lCQ1sDeT4mdA==}
+  '@cloud-ru/ds-input-private@1.0.24':
+    resolution: {integrity: sha512-k11XnkaNgOEI5k0eSh47nlqC/NVwe2gJ24u4HN5qoZlBfw7Ir958VJ83zb+ShYj+iGBdMzZIfa3QSsBCCjPj6Q==}
 
-  '@cloud-ru/ds-list@3.2.4':
-    resolution: {integrity: sha512-pbk7MsPWfocnWfAx8la8yLjUw/YRvL9LrBmSNjNG9WXAry0AvzN0C5+aFPYv6CE9K8Aain4Ddgfw6+9GQjjD8Q==}
+  '@cloud-ru/ds-link@1.0.28':
+    resolution: {integrity: sha512-12v+eZw83LZHl7p5uBSEYqyvAOXVz6r1R7tmsKmFRSPC745XPiwW9aJ241iCCL1YzxaW/sUYgDd/LF/nyYE+EA==}
+
+  '@cloud-ru/ds-list@3.2.7':
+    resolution: {integrity: sha512-bNZVw8vWXWWsb4UGcHGCrq74JUOFXt1btq8CcIM+axDATKHf7Rkki33tnIV0L9wCCI1biESMkgEEY71vs3+wfw==}
     peerDependencies:
       '@cloud-ru/ds-locale': ^1.0.0
 
-  '@cloud-ru/ds-list@3.2.6':
-    resolution: {integrity: sha512-QFcSEz3+0S7eFBgqH4fX04/dwWoS4HLEm6L53TR/Wa7zYQ4cXRRhluFzUXHDjVukWNy347rcBGd78MjekESAIA==}
+  '@cloud-ru/ds-list@3.2.8':
+    resolution: {integrity: sha512-+M420zPR9QexdffzHhGZswlSyC9dOUyeqJ/CD4bPQfJVTPm0GwUBaf6ypFNRm/4Ly6V8qjYJmTYNaUmGE2mlog==}
     peerDependencies:
       '@cloud-ru/ds-locale': ^1.0.0
 
-  '@cloud-ru/ds-loader@1.0.8':
-    resolution: {integrity: sha512-jN7wg786gToxYgcghc8hqTizucv8dv6x/eZOrIESLrjnRACJOV5hmawJdN/8b2sLBKqgbZy5c0xEuIrGNBW0NQ==}
+  '@cloud-ru/ds-loader@1.0.9':
+    resolution: {integrity: sha512-j23T6fARR0xaXR3LBjYE7Xg4V/zJNS3XuEvAvF9AxMpsl+G3damxai2mQpdRvrp7yBy5szxCO63LJvu66fX2lQ==}
 
   '@cloud-ru/ds-locale@1.0.0':
     resolution: {integrity: sha512-sfCvabkPdETSVuMuKKSH/mpi1g1w7G/58h9tmCf5Z1NynYGD+4VmK0Hl4xNpleOQy6ofDGX9KtE+5mxBPNdUyQ==}
 
-  '@cloud-ru/ds-materials@2.0.6':
-    resolution: {integrity: sha512-sGCUsAwG8z4WpVMLKxTAgYXVs6OmWEwCVLtRUtuoAOi1t/a8gGR9ljopJNRvsxyLjr3NBKpjXIwUKJPjqkDztg==}
+  '@cloud-ru/ds-materials@2.1.0':
+    resolution: {integrity: sha512-Pf5OpxfE84dQ49otp9DCdpH3Mv15jhfRefgzqh7bE7lbERH+Bt2qmgWCgO9RGV5LO0d1vdj2Zn0o43faS+hRWw==}
 
-  '@cloud-ru/ds-modal@2.2.6':
-    resolution: {integrity: sha512-6tmR8WS4aSnlC11clUnHoRa8YqAyaSIHAw7RMO+ibXN7p/TNffKspnJEywKAdlkpuYxDs8yNXvQK9ClFVWK89A==}
+  '@cloud-ru/ds-modal@2.2.8':
+    resolution: {integrity: sha512-h9xW8i0t+FvR6id07Y5WuWk1Jro9UlOGFJagu+dFJWFIL+6ty++QxABs5gm6n0idiiZ6pmW9/+dNxi3GJIVYMQ==}
 
-  '@cloud-ru/ds-popover-private@1.1.7':
-    resolution: {integrity: sha512-JdoCClwkbhcUGy/jpDQrmHLAWFLUsNMNVyLorHrE/A17zHQckoxnStFRytTg9BF+n0hzcARF2RDx8kA16o57KQ==}
+  '@cloud-ru/ds-popover-private@1.1.8':
+    resolution: {integrity: sha512-ht1/cEC0nkVd7AFCtvxwGD/yCVfx0BQT7AAEXXpPP0BJRGsUQl3UYigvfC3/6+H5XW8Dn8Z3sgnL248cDn0wOA==}
 
-  '@cloud-ru/ds-popup-private@1.1.29':
-    resolution: {integrity: sha512-SwcdUlQdtrPdEsOAO5jo4TQxVt5lIptgovnD4mZitauIo5SOjAvJEssVxsV8Il/Z++bfbPek8FRTIeHj13NeGQ==}
+  '@cloud-ru/ds-popup-private@1.1.31':
+    resolution: {integrity: sha512-P31Be8IwiNCmqtLYC8J7BkLdgOzA0OPP5Rm0cUI7Qi+GxlzWFtOBcKfud7DyUfmZqaSPy+FT9po6lYwSVWFhpA==}
 
-  '@cloud-ru/ds-portal-context@1.0.7':
-    resolution: {integrity: sha512-ha8GJHT/9rRLwIxAY8dsSjPyjJeX0B8v7L6Zf+l9TXe4kuUww2aGsOaxkewEif7Xfqg6OetVcvNfZtSd9QOGUA==}
+  '@cloud-ru/ds-portal-context@1.0.9':
+    resolution: {integrity: sha512-FHJQ1pPqoMG/PJaCPTeRLZg0RTPCl4mM8bpDZ8CktbgKaugHwRkl/jG/J6Nziqnm4/alle6KnsgejiAv37r9PQ==}
 
-  '@cloud-ru/ds-scroll@1.0.10':
-    resolution: {integrity: sha512-6jCvqFGthExgiztpFLgaytTg99x2H9iFxqcc19gl27pPJjNYVM0mSDK1z1per08+KNFsssuD1tIHekeGJ+8tyQ==}
+  '@cloud-ru/ds-scroll@1.0.11':
+    resolution: {integrity: sha512-mgAEhdSlh3M4GpH5bBJt9FRjblT68xnIROF/xrK68eUTSXggT8GsHyxsZBrfF2Gu7tzD7PrjmJlO/6g5TvBZ/Q==}
 
-  '@cloud-ru/ds-search-private@1.0.26':
-    resolution: {integrity: sha512-XCkpy78rR7umm2rGtj3s1QG2Zrr66Zrs7hw9FBXpZBLtv1CmqwnWww2Fz6fW5NSGGF5tL6N49V46wuOKa4t1LA==}
+  '@cloud-ru/ds-search-private@1.0.28':
+    resolution: {integrity: sha512-kFRU/0i2VqQaBxexfTtbW9Y62T+KXBbinn/4UEgfVSQ8NPzBidKEiNe9KK7l2GvNVlUSnMCfsxYM3AP0Hm5ATg==}
     peerDependencies:
       '@cloud-ru/ds-locale': ^1.0.0
 
-  '@cloud-ru/ds-segment-control@2.0.2':
-    resolution: {integrity: sha512-K5r7pDHkCrQQISu3xpQblLn/d1Xr0gCJvfQIb7YFFIbAnRUy37l92FDWAmjUTHd4xs4AYJlwMFalQpa6e+Z8JQ==}
+  '@cloud-ru/ds-segment-control@2.0.4':
+    resolution: {integrity: sha512-PyDkOcVlIYnBM25Z6C9Bx0T4489tZakHOxzOlSfF13FKdgLTgru2RyLur4mIT83N/Rgaw6D49dPpYmVSd/z4NQ==}
 
-  '@cloud-ru/ds-skeleton@1.0.7':
-    resolution: {integrity: sha512-WF8iciJ4cFOnB6/teNQI86nOYGMVR5zNRyaLQO1QSOAq7xDODkyldApsZmSLJQNAx8c8xkhXqcXCCuUgzmNYDw==}
+  '@cloud-ru/ds-skeleton@1.0.8':
+    resolution: {integrity: sha512-7Qgz5bw70N9++6dXGE3LFnpB1Fg2N4S2K0dVamT+Gyp524leob9s/llij1ApxxiYYcuyGEXJ1s6tdSy8I2wZMw==}
 
-  '@cloud-ru/ds-slider@1.0.23':
-    resolution: {integrity: sha512-0+ZainmN+6Z6BxkuktKD2f09xkzWYluabiQrlj6Rj5Uck1QSGcBb302dzm+sktEuXFlN0HN0PbvZTNUJquklmw==}
+  '@cloud-ru/ds-slider@1.0.25':
+    resolution: {integrity: sha512-3LjI2m781tmYWVlavf4ekxaJadf493uaYtR0tQwSEnfmf4rf2EbATalwXQLkRtWtL1JYyyAynbvEIHVwQIOBiQ==}
 
-  '@cloud-ru/ds-tabs@2.0.13':
-    resolution: {integrity: sha512-Q5t3BbJb4wwLrwz4NZxAESUNcMmEX2duJ7OEzgylQ7vImxSz6hpB/dwQTl80HPhc4kASNDU/MSSXo8T5qDmurw==}
+  '@cloud-ru/ds-tabs@2.0.15':
+    resolution: {integrity: sha512-a6QPtoUTNrlOsKLZM7KrWG979iwo1l72gmy2HJKwRK+T+pGXtSaKpJh9wJgEBL8u+YPnYTfRzi6ZQ+PzoXGKAg==}
 
-  '@cloud-ru/ds-tag@1.2.11':
-    resolution: {integrity: sha512-fIEYwNLeghCsAX9H2kA5M/dbDTahYZVo7/U1mOtmSXnhwvZ8Ns8UaAAcHLZfPiX+kij+phGmhjcIJ/pGd6pPfg==}
+  '@cloud-ru/ds-tag@1.2.13':
+    resolution: {integrity: sha512-bMNiGEZR+Ytjmu2gFmaa+8BUHe7Kk1Gdl7kDv8m0IApQr3BRjhFoarv/VUZe2pcwcHrAEhR9GL0QhrhE0U/I2g==}
 
   '@cloud-ru/ds-theme@2.1.0':
     resolution: {integrity: sha512-kd5X3HbpQ19QJHuU8+lCS0cpH1n32Ic2I9jxwqC9noZLwSH24ikymBHAaIHkVFJDQ96RckdXFwubOx4FL/gy3A==}
 
-  '@cloud-ru/ds-toaster@1.1.12':
-    resolution: {integrity: sha512-Gu8W8tJITMRMOB+2G1H7WLCYU0nGxbTo7wShICFYDjb+k2Ztxo+b3DRwEQoE9ekbO12ScNXdP0lJQcew00QNgw==}
+  '@cloud-ru/ds-toaster@1.1.18':
+    resolution: {integrity: sha512-dhInA09vztw4Ef4o+3j/Df45fRB4NqoSCFj9VKkUWXIjCyFyMEEVWOT4nkD7IgGmzLxkp3jEKPoo4KKx+b3E2g==}
 
-  '@cloud-ru/ds-toggles@1.1.20':
-    resolution: {integrity: sha512-9qU+f7lPnUIlRtcp4QeyJzkvByAa17BioBLa8YVMrzt8hwU4f+NbL6l9WzzOX10X7r8qxxNqESRc/OI2lTPUJA==}
+  '@cloud-ru/ds-toggles@1.1.21':
+    resolution: {integrity: sha512-AxE2QxzddiTr6tgcoSzxgZGNjQSIpRklfJ24EU8/7HsY/OwhNjd5HYxJaYI8rYpqEzLPd8b6OEVN5mPFfwrl/Q==}
 
-  '@cloud-ru/ds-tooltip@1.0.23':
-    resolution: {integrity: sha512-e3Ma8c51wVZ4xXblLOqShnW+i1fTva3LI5KE+Fl3tN0dvU/j+BskEdIgI/x75hxyGkG0jcwH2hOMOcGuuzabpg==}
+  '@cloud-ru/ds-toggles@1.1.22':
+    resolution: {integrity: sha512-/mtcEZnQZca1gBXJNrmvDJqnT/UVrvhc0V6V9Ec9q82Vp63fS/llquH4Iv3S4Lr56FcBkpFxVgAnXq6byWZSag==}
 
-  '@cloud-ru/ds-truncate-string@1.1.0':
-    resolution: {integrity: sha512-70hBOISRFo1ZvDmsRq+8zeIYbSSOT38dy7322FFUVNDfmUDB6gfQrBNQALnH31LLKFvNy0dgJyxLt0zcffA4Zg==}
+  '@cloud-ru/ds-tooltip@1.0.24':
+    resolution: {integrity: sha512-Y3W2CGm+racj/VscRmBTq75yl5qcdzrt0fBZjjcIfwqZr4ZiXRy1qLYVHtX+XK4AdnJW1DHFG6WJFHQLfmi6lg==}
+
+  '@cloud-ru/ds-tooltip@1.0.25':
+    resolution: {integrity: sha512-27FKD2lhJsuno1aSSaHaCg/rSqot7cjAJyaDD+J5S0uoieZN64pJMSinHjrDSnwN9GJfCZClVN54RNriGByr2A==}
+
+  '@cloud-ru/ds-truncate-string@1.1.1':
+    resolution: {integrity: sha512-nNTaZjDI2zg/noAHL5dM0CzBb+W7HrFfJzVzB0YeLMblVtsGHF+cZTRwkejgl9SECJi/CfBEffs2x/QTvxd6zg==}
+
+  '@cloud-ru/ds-truncate-string@1.1.2':
+    resolution: {integrity: sha512-DfiveuanSXxMhTppx7DZsKRVSTJ1LM15Cd4SaoUsjeuIHZ32fnNmBxJMFAuTgbUH3+8Hw1EYqtDYMQ5mTOwPyQ==}
 
   '@cloud-ru/ds-typography@1.0.3':
     resolution: {integrity: sha512-QqUSkc3LOrnu4BxOUiX3FA2JXbCqv6TTZqOPk7P+zZtKzeVtykU9UqHFU/U6ME9uLhg/k6phYy3GXqqRTkXTHg==}
 
-  '@cloud-ru/ds-utils@1.5.0':
-    resolution: {integrity: sha512-DKc24Uf4486ivrOumqOnYqttaplkE+bfwH4QIlvnCV2cra7ZWQ8ZLahRUI/FmuJ2+Omvp310PVa2/W+BPEomAw==}
+  '@cloud-ru/ds-utils@1.6.0':
+    resolution: {integrity: sha512-y4N8sEEplBN7wGzde3mGGAJnZy0ug06yXqONvPOjrJzuCYJq625nRUoLuLwsGEpLlynv11HMb4lsnkapl87vUg==}
 
   '@cloud-ru/eslint-config@3.3.0':
     resolution: {integrity: sha512-oKA044OdIZTE/WmaD2n8wOONVYPW7olLcAKbvHVyRhy8VxctCdZCQ6Gd5DlY5LyQEjCw8yK7kfFY7UPcNPUIPA==}
@@ -1347,12 +1360,6 @@ packages:
     peerDependencies:
       eslint: ^6.0.0 || ^7.0.0 || >=8.0.0
 
-  '@eslint-community/eslint-utils@4.9.1':
-    resolution: {integrity: sha512-phrYmNiYppR7znFEdqgfWHXR6NCkZEK7hwWDHZUjit/2/U0r6XvkDl0SYnoM51Hq7FhCGdLDT6zxCCOY1hexsQ==}
-    engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
-    peerDependencies:
-      eslint: ^6.0.0 || ^7.0.0 || >=8.0.0
-
   '@eslint-community/regexpp@4.12.4':
     resolution: {integrity: sha512-1qH3WeISXHFS8P3QI0lntHlMrlfTh1OarxlRbPNDEkSCqoyXC3apBE7MDyRKOL8HpuW48aQtff30wvEFww/4ww==}
     engines: {node: ^12.0.0 || ^14.0.0 || >=16.0.0}
@@ -1612,8 +1619,8 @@ packages:
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
     engines: {node: ^14.18.0 || >=16.0.0}
 
-  '@playwright/test@1.65.1':
-    resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
+  '@playwright/test@1.65.2':
+    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -1714,6 +1721,9 @@ packages:
 
   '@rolldown/pluginutils@1.1.1':
     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
+
+  '@rolldown/pluginutils@1.1.2':
+    resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
   '@rollup/pluginutils@5.3.0':
     resolution: {integrity: sha512-5EdhGZtnu3V88ces7s53hhfK5KSASnJZv8Lulpc04cWO3REESroJXg73DFsOmgbU2BhwV0E20bu2IDZb3VKW4Q==}
@@ -1933,14 +1943,14 @@ packages:
     resolution: {integrity: sha512-LnhVjMWyMQV9ZmeEy26maJk+8HTIbd59cH4F2MJ439k9DqejRisfFNGAPvRYlKETuh9LrImlS8aKsBgKjMA8WA==}
     engines: {node: '>=14'}
 
-  '@tanstack/react-virtual@3.14.31':
-    resolution: {integrity: sha512-PUCZlf1Lmg8wFrmosu/Nk82OMQTTjzjffqRN33cgzDuAno9wxGf9SaULhHE7VWePsmqaYmQ6V6dNnpX7QPx+Pg==}
+  '@tanstack/react-virtual@3.14.33':
+    resolution: {integrity: sha512-/sxUrq4ln58KHfUhYX038qCpGuAh0FQK3p8U1q5gXoXK9PZOFp8llTrm62NqAWM+IBlm36IBaVGs1cnpP0L4Ow==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  '@tanstack/virtual-core@3.19.16':
-    resolution: {integrity: sha512-bdHBFIYGLvR/yb7slnoR+PdbgxBnLG2emsjxpOrXBbY9scz6hNyCYJqA2oXEF/xOYcy8iyxO413qMgBbwkBjmQ==}
+  '@tanstack/virtual-core@3.19.18':
+    resolution: {integrity: sha512-eCo0yRicea950qwaMAfBczxudYqCh0JSoBsbB0/B/U0mJVd57L2unCsynRSTB5nuiBI6gXCT79YO3tnE7hsasQ==}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -2005,31 +2015,25 @@ packages:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=4.8.4 <6.1.0'
 
-  '@typescript-eslint/project-service@8.59.4':
-    resolution: {integrity: sha512-Ly00Vu4oAacfDeHp2Zg85ioNG6l8HG+tN1D7J+xTHSxu9y0awYKJ2zH1rFBn8ZSfuGK+7FxK3Cgl3uAz0aZZLg==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-    peerDependencies:
-      typescript: '>=4.8.4 <6.1.0'
-
   '@typescript-eslint/project-service@8.74.0':
     resolution: {integrity: sha512-z/mymuE+JlEeSFIv3Mo70EvgG1Zz74Hl0IDfExfXutARAP834bt+MppTD7mVAwmZO0GdxdOAi0jbTam749eH6g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       typescript: '>=4.8.4 <6.1.0'
 
-  '@typescript-eslint/scope-manager@8.59.4':
-    resolution: {integrity: sha512-mUeR/3H1WrTAddJrwut8OoPjfauaztMQmRwV5fQTUyNVJCLiUXXe4lGEyYIL2oFDpP7UtgbGJXCt72wT0z2S3Q==}
+  '@typescript-eslint/project-service@8.75.0':
+    resolution: {integrity: sha512-3D9zcinMobQCS9X/hdSJORXEgdzG57172peZak1I3bJiHQaZqBFyhDWdf+oUUcnOtytrL/vCZGUqGF40QsfEIQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+    peerDependencies:
+      typescript: '>=4.8.4 <6.1.0'
 
   '@typescript-eslint/scope-manager@8.74.0':
     resolution: {integrity: sha512-kpOdpu4CpWN5U38ox3f727DwWRBtUAVhyUJtqTBYe5gf2wYoxac7PgKP14txrxN7ICVtcjlLdzjqfRgpSnDKvQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@typescript-eslint/tsconfig-utils@8.59.4':
-    resolution: {integrity: sha512-DLCpnKgD4alVxTBSKulK+gU1KCqOgUXfDRDXh2mZgzokQKa/70ax93I2uVO3m/LLvIAtWZIFoiifudmIqAxpMA==}
+  '@typescript-eslint/scope-manager@8.75.0':
+    resolution: {integrity: sha512-c3F79eSLeoPUA1fHaazW9yaGGWms685tI776J97YYaQhcf+k5FggeOeQdc8TAkXixsSOMSbwFkCzCG21Dc/xeg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-    peerDependencies:
-      typescript: '>=4.8.4 <6.1.0'
 
   '@typescript-eslint/tsconfig-utils@8.74.0':
     resolution: {integrity: sha512-p07wAuaS6BjCYgOSXKJi4YhvTnAf7fiG37e9THcpnYaQEt2QiTTYZWKwUFNgeRiywiMudazhzgddAirZ0GgHtQ==}
@@ -2037,11 +2041,10 @@ packages:
     peerDependencies:
       typescript: '>=4.8.4 <6.1.0'
 
-  '@typescript-eslint/type-utils@8.59.4':
-    resolution: {integrity: sha512-uonTuPAAKr9XaBGqJ3LjYTh72zy5DyGesljO9gtmk/eFW0W1fRHjnwVYKB35Lm8d5Q5CluEW3gPHjTvZTmgrfA==}
+  '@typescript-eslint/tsconfig-utils@8.75.0':
+    resolution: {integrity: sha512-e5qNxB9FM2WS11K68FG6wG8IOqu7chP+UF8a9iRE3qqUCn3xyJfTYtwV9UGkkjeYnIfRRhEKgAKLUuEJw/Wb5A==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
-      eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=4.8.4 <6.1.0'
 
   '@typescript-eslint/type-utils@8.74.0':
@@ -2051,19 +2054,20 @@ packages:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=4.8.4 <6.1.0'
 
-  '@typescript-eslint/types@8.59.4':
-    resolution: {integrity: sha512-F1o7WJcCq+bc8dwcO/YsSEOudAH8RDtaOhM6wcAQhcUsFhnWQl81JKy48q1hoxAU0qrzM89+31GYh1515Zde3Q==}
+  '@typescript-eslint/type-utils@8.75.0':
+    resolution: {integrity: sha512-Btuk2h4MGSPwgwssHV7NNwhZMobMD6X37SMsIazKc83g4jDqocXsAlCaR0HZP/ro/pxsleEqpIUujWu7qZRnyQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+    peerDependencies:
+      eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
+      typescript: '>=4.8.4 <6.1.0'
 
   '@typescript-eslint/types@8.74.0':
     resolution: {integrity: sha512-MpnMrJCVNpP1iVL8NiHkQZgQqIMBH5ewDGUPBh1pqQXwFtMFjsl1M03QcYPXmv6stCKEiF0PN7CGbU1ZbXFzEA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@typescript-eslint/typescript-estree@8.59.4':
-    resolution: {integrity: sha512-F+RuOmcDXo4+TPdfd/TCLS3m2nw8gE9XXyZLrA3JBfaA5tz9TtdkyD3YJFmPxulyc2cKbEok/CvFE3MgSLWnag==}
+  '@typescript-eslint/types@8.75.0':
+    resolution: {integrity: sha512-bDZr54iF5Mv8+sgb4bMmR/mnEDW2MC8Ge0ZtCTWyHNOtNgYWrV4QzJsw6/pTXmpduX6TSKKExuX/ylh4rFIePg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-    peerDependencies:
-      typescript: '>=4.8.4 <6.1.0'
 
   '@typescript-eslint/typescript-estree@8.74.0':
     resolution: {integrity: sha512-wL348k6l92DNG+kPP5rVpKwNBoz7a3xRZy3TPKc1uymQttd7u7gcMv3eENmcuh4CjC4mO3FTM0DYstFXMyDLuw==}
@@ -2075,12 +2079,15 @@ packages:
       '@typescript/native':
         optional: true
 
-  '@typescript-eslint/utils@8.59.4':
-    resolution: {integrity: sha512-cYXeNAUsG4lJo5dbc1FcKm+JwIWrj1/UpTORsC6tGMjEZ81DYcvIr9/ueikhMa/Y/gDQYGp+YX9/xQrXje5BJw==}
+  '@typescript-eslint/typescript-estree@8.75.0':
+    resolution: {integrity: sha512-/YV664D7yeU8cQDrEFZTBJQYJVHcCBS1KF5SvpxBdrLlSxC1Y/UYFZ63sg5EvsKa4ttmyVtWJ6esDn0oiShwiw==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
-      eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
+      '@typescript/native': npm:typescript@>=7.1.0-dev.20261009.1 || >=7.1.0-beta <7.1.0-dev
       typescript: '>=4.8.4 <6.1.0'
+    peerDependenciesMeta:
+      '@typescript/native':
+        optional: true
 
   '@typescript-eslint/utils@8.74.0':
     resolution: {integrity: sha512-IpWXPxXXomzxyTcvjhZJexgdvtTR1TooLAPpuxzaGqQ8BHll1lf4Ysp/BTE/l0U5TJ+x1j7B4bEM8pLRrvY+XA==}
@@ -2089,12 +2096,19 @@ packages:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=4.8.4 <6.1.0'
 
-  '@typescript-eslint/visitor-keys@8.59.4':
-    resolution: {integrity: sha512-U3gxVaDVnuZKhSspW/MzMxE1kq7zOdc072FcSNoqA1I9p8HyKbBFfEHoWckBAMgNMph4MamwS5iTVzFmrnt8TQ==}
+  '@typescript-eslint/utils@8.75.0':
+    resolution: {integrity: sha512-VEYPv7w9qaqhXWmrueSMdKvlMUyPKYzXuIaJNQsns/l/fcS/2mZ3RmL1RyW9fnO3Q+odgu7SF/Qv1idQigaAlQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+    peerDependencies:
+      eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
+      typescript: '>=4.8.4 <6.1.0'
 
   '@typescript-eslint/visitor-keys@8.74.0':
     resolution: {integrity: sha512-XSZmOtMUbWCBIM+2BK134FyMFxmll1mW2mPLk/PSwYQYzGIPMgJAqL929U4qXVizLv7Xq5b7r41/o7Ombuwk0g==}
+    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+
+  '@typescript-eslint/visitor-keys@8.75.0':
+    resolution: {integrity: sha512-uuz/zMKujKQzgU4k5ehS/H85l1tWgRq6W4Lk2YsQqPeNwM4YuiP1ri/jlhow3UZvGOdbVuphzKLojMml5YTEJQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@unrs/resolver-binding-android-arm-eabi@1.13.0':
@@ -2487,6 +2501,10 @@ packages:
     resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
     engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
 
+  chalk@6.0.1:
+    resolution: {integrity: sha512-/Ce6KNm3vIbWdMlNna6RVIZ/ICQxnJxCicet5LBKK9ZffBkqzDw0xh9EiKSljdRtiIQ1S1z4YgcscUUGzNCWrA==}
+    engines: {node: '>=22'}
+
   classnames@2.5.1:
     resolution: {integrity: sha512-saHYOzhIQs6wy2sVxTM6bUDsQO4F50V9RQ22qBpEdCW+I+/Wmke2HOl6lS6dTpdxVhb88/I6+Hs+438c3lfUow==}
 
@@ -2526,8 +2544,8 @@ packages:
     resolution: {integrity: sha512-QrWXB+ZQSVPmIWIhtEO9H+gwHaMGYiF5ChvoJ+K9ZGHG/sVsa6yiesAD1GC/x46sET00Xlwo1u49RVVVzvcSkw==}
     engines: {node: '>= 10'}
 
-  concurrently@10.0.7:
-    resolution: {integrity: sha512-zMCeLhawVIj3SLbpg0/BWCdJl1wcBSpcHKbNrhaM01P3xAlEWcH30Lea2q+F4uGZ7YM0scDK0dgpWyn1uCJj6w==}
+  concurrently@10.1.0:
+    resolution: {integrity: sha512-Zg+cmqvXKtvYnrticZHTusSBbkerXjBJUjvta/ujFIskBX3luCQrKIX/yTuFC42XS/6x6Voe/NeAjwsfrdFz0g==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -2875,9 +2893,9 @@ packages:
       eslint-import-resolver-webpack:
         optional: true
 
-  eslint-plugin-effector@0.19.0:
-    resolution: {integrity: sha512-NftbPEtKlOkmKAvx0vi1enD5dKbLbbnUfNRxMR0bSaCMgPbM/Cj4qTHja3+FgmtIoSWGT6oAwoFiT5jfbnILEA==}
-    engines: {node: '>=21.1.0'}
+  eslint-plugin-effector@0.20.0:
+    resolution: {integrity: sha512-XqwY1vnmBzuus14NUIhLhg5C7yGhPyfgRUkUiXHUWsQWZmgWB8zxJrn89cA63IvaftBGAp4EDO0ZwVC+19ey2w==}
+    engines: {node: '>=22.13.0'}
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
       typescript: '>=5.0.0'
@@ -3893,13 +3911,13 @@ packages:
     resolution: {integrity: sha512-cIqOLfh5k52us715qf3B3+kTOxZv+WDv77HN7xokLScYQGYQHi4m/ynoDIPpvF2LvCyUJGyvzY64i0QCXtzu1g==}
     hasBin: true
 
-  playwright-core@1.65.1:
-    resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
+  playwright-core@1.65.2:
+    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.65.1:
-    resolution: {integrity: sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==}
+  playwright@1.65.2:
+    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -3954,8 +3972,8 @@ packages:
     resolution: {integrity: sha512-SxToR7P8Y2lWmv/kTzVLC1t/GDI2WGjMwNhLLE9qtH8Q13C+aEmuRlzDst4Up4s0Wc8sF2M+J57iB3cMLqftfg==}
     engines: {node: '>=6.0.0'}
 
-  prettier@3.10.1:
-    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -4025,8 +4043,8 @@ packages:
   react-is@19.3.1:
     resolution: {integrity: sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==}
 
-  react-remove-scroll-bar@2.3.8:
-    resolution: {integrity: sha512-9r+yi9+mgU33AKcj6IbT9oRCO78WriSj6t/cF8DWBZJ9aOGPOTEDvdUDz1FwKim7QXWwmHqtdHnRJfhAxEG46Q==}
+  react-remove-scroll-bar@2.3.9:
+    resolution: {integrity: sha512-U6bw41y+wEfQ0cIkoAsQOjJh1X73O4QA9HukDUY3wFeFyFWfKMHt4P7l44hfM6WesWeOH3gR3zHyInHNvKKcXg==}
     engines: {node: '>=10'}
     peerDependencies:
       '@types/react': '*'
@@ -4418,9 +4436,9 @@ packages:
   stylis@4.2.0:
     resolution: {integrity: sha512-Orov6g6BB1sDfYgzWfTHDOxamtX1bE/zo104Dh9e6fqJ3PooipYyfJ0pUmrZO2wAvO8YbEyeFrkV91XTsGMSrw==}
 
-  supports-color@10.2.2:
-    resolution: {integrity: sha512-SS+jx45GF1QjgEXQx4NJZV9ImqmO2NPz5FNsIHrsDjh2YsHnawpan7SNQ1o8NuhrbHZy9AZhIoCUiCeaW/C80g==}
-    engines: {node: '>=18'}
+  supports-color@11.0.0:
+    resolution: {integrity: sha512-/zyImLdxhdygBIaVX0xTlQhKaCDLCrm665aqHk8xqK/Pa6k61fL6gwQGQq1k31yNyz6x55PppQgF2DMyPQa5xw==}
+    engines: {node: '>=22'}
 
   supports-color@7.2.0:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
@@ -4452,8 +4470,8 @@ packages:
     resolution: {integrity: sha512-U+/AXT6LWsxnj2vz9HeUuPWBNgdWxjyIEjEPdbJARC9txmgPzo2VEdqnFo4hHaNyMPtycyVJrSaQYeQv/PoyyA==}
     engines: {node: ^14.18.0 || >=16.0.0}
 
-  tabbable@6.5.2:
-    resolution: {integrity: sha512-XgdnB1nGU6KU4VgMnZPaZCx7M1hBrLyEiZYau2G2gq9UT0d7d4FUBlNX7vvPlm/B1vk1PjrzJBx9Lbv4fsqS9g==}
+  tabbable@6.5.3:
+    resolution: {integrity: sha512-j4SIctxVKG30ZFqT+NETm1f6NS5fiE6WGCXvwvwnUTKB1GptoRzY1oHbBroG2B7aAalbCOVwXZouUXqgbwnEAQ==}
 
   table@6.9.0:
     resolution: {integrity: sha512-9kY+CygyYM6j02t5YFHbNz2FN5QmYGv9zAjVp4lCDjlCw7amdckXlEt/bjMhUIfj4ThGRE4gCUH5+yGnNuPo5A==}
@@ -4684,8 +4702,8 @@ packages:
     peerDependencies:
       vite: '*'
 
-  vite@8.4.0:
-    resolution: {integrity: sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==}
+  vite@8.4.1:
+    resolution: {integrity: sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -4881,8 +4899,8 @@ packages:
     resolution: {integrity: sha512-rwu/ClNdSMpkSrUb+d6BRsSkLUq1fmfsY6TOpYzTwvwkg1/NRG85KBy3kq++A8LKQwX6lsu+aWad+2khvuXrqw==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
 
-  yargs@18.0.0:
-    resolution: {integrity: sha512-4UEqdc2RYGHZc7Doyqkrqiln3p9X2DZVxaGbwhn2pi7MrRagKaOcIKe8L3OxYcbhXLgLFUS3zAYuQjKBQgmuNg==}
+  yargs@18.2.0:
+    resolution: {integrity: sha512-9OpKOLeaoNFecEp7P6iYbzze/5CqWoH7N3SMs/6y1XF4nMvFMspEGZzJ6uFi9MmQwXhyzqYoSEKO3tvA3Z/o2w==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
 
   yocto-queue@0.1.0:
@@ -5030,7 +5048,7 @@ snapshots:
       '@babel/core': 7.29.0
       '@babel/helper-annotate-as-pure': 7.27.3
       regexpu-core: 6.4.0
-      semver: 6.3.2
+      semver: 6.3.1
 
   '@babel/helper-define-polyfill-provider@0.6.6(@babel/core@7.29.0)':
     dependencies:
@@ -5772,63 +5790,65 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cloud-ru/ds-adaptive@1.0.7(react@18.3.1)':
+  '@cloud-ru/ds-adaptive@1.0.9(react@18.3.1)':
     dependencies:
       '@cloud-ru/ds-context-kit': 1.0.0
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
     transitivePeerDependencies:
       - react
 
-  '@cloud-ru/ds-bottom-sheet@2.3.7(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-bottom-sheet@2.3.9(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-popup-private': 1.1.29(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-portal-context': 1.0.7(react@18.3.1)
+      '@cloud-ru/ds-popup-private': 1.1.31(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-portal-context': 1.0.9(react@18.3.1)
       '@cloud-ru/ds-theme': 2.1.0
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
       react-remove-scroll: 2.7.2(@types/react@18.3.1)(react@18.3.1)
-      tabbable: 6.5.2
+      tabbable: 6.5.3
     transitivePeerDependencies:
       - '@types/react'
       - react
       - react-dom
 
-  '@cloud-ru/ds-button@1.0.10(react@18.3.1)':
+  '@cloud-ru/ds-button@1.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-counter': 1.0.8(react@18.3.1)
-      '@cloud-ru/ds-loader': 1.0.8(react@18.3.1)
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
-      classnames: 2.5.1
-    transitivePeerDependencies:
-      - react
-
-  '@cloud-ru/ds-button@1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
-    dependencies:
-      '@cloud-ru/ds-counter': 1.0.8(react@18.3.1)
-      '@cloud-ru/ds-loader': 1.0.8(react@18.3.1)
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-truncate-string': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-counter': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-loader': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-truncate-string': 1.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@cloud-ru/ds-calendar@1.1.34(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-button@1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-adaptive': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-bottom-sheet': 2.3.7(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-button': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-divider': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-dropdown': 1.2.11(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-list': 3.2.6(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-counter': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-loader': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-truncate-string': 1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
+      classnames: 2.5.1
+    transitivePeerDependencies:
+      - react
+      - react-dom
+
+  '@cloud-ru/ds-calendar@1.1.36(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+    dependencies:
+      '@cloud-ru/ds-adaptive': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-bottom-sheet': 2.3.9(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-button': 1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-divider': 1.0.8(react@18.3.1)
+      '@cloud-ru/ds-dropdown': 1.2.13(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-icons': 2.0.0(react@18.3.1)
+      '@cloud-ru/ds-list': 3.2.8(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-locale': 1.0.0
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-scroll': 1.0.10(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
-      '@tanstack/react-virtual': 3.14.31(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-scroll': 1.0.11(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
+      '@tanstack/react-virtual': 3.14.33(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       classnames: 2.5.1
       weekstart: 2.0.0
     transitivePeerDependencies:
@@ -5836,13 +5856,13 @@ snapshots:
       - react
       - react-dom
 
-  '@cloud-ru/ds-color-picker@1.0.31(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-color-picker@1.0.33(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-button': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-input-private': 1.0.22(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-button': 1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-input-private': 1.0.24(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-locale': 1.0.0
-      '@cloud-ru/ds-segment-control': 2.0.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-segment-control': 2.0.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
       react-colorful: 5.9.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
     transitivePeerDependencies:
@@ -5851,87 +5871,87 @@ snapshots:
 
   '@cloud-ru/ds-context-kit@1.0.0': {}
 
-  '@cloud-ru/ds-counter@1.0.8(react@18.3.1)':
+  '@cloud-ru/ds-counter@1.0.9(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
 
-  '@cloud-ru/ds-divider@1.0.7(react@18.3.1)':
+  '@cloud-ru/ds-divider@1.0.8(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
 
-  '@cloud-ru/ds-drag-and-drop@1.1.8(react@18.3.1)':
+  '@cloud-ru/ds-drag-and-drop@1.1.9(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
 
-  '@cloud-ru/ds-dropdown@1.2.11(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-dropdown@1.2.13(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-adaptive': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-bottom-sheet': 2.3.7(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-button': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-divider': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-info-block': 1.0.8(react@18.3.1)
-      '@cloud-ru/ds-loader': 1.0.8(react@18.3.1)
+      '@cloud-ru/ds-adaptive': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-bottom-sheet': 2.3.9(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-button': 1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-divider': 1.0.8(react@18.3.1)
+      '@cloud-ru/ds-icons': 2.0.0(react@18.3.1)
+      '@cloud-ru/ds-info-block': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-loader': 1.0.9(react@18.3.1)
       '@cloud-ru/ds-locale': 1.0.0
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-popover-private': 1.1.7(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-popover-private': 1.1.8(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - '@types/react'
       - react
       - react-dom
 
-  '@cloud-ru/ds-dropzone@1.0.8(react@18.3.1)':
+  '@cloud-ru/ds-dropzone@1.0.9(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
 
-  '@cloud-ru/ds-field-decorator@1.1.17(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-field-decorator@1.1.19(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-tooltip': 1.0.23(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-truncate-string': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-icons': 2.0.0(react@18.3.1)
+      '@cloud-ru/ds-tooltip': 1.0.25(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-truncate-string': 1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@cloud-ru/ds-fields@3.1.5(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-fields@3.1.8(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-adaptive': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-bottom-sheet': 2.3.7(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-button': 1.0.10(react@18.3.1)
-      '@cloud-ru/ds-calendar': 1.1.34(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-color-picker': 1.0.31(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-divider': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-dropdown': 1.2.11(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-field-decorator': 1.1.17(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-input-private': 1.0.22(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-list': 3.2.4(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-loader': 1.0.8(react@18.3.1)
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-scroll': 1.0.10(react@18.3.1)
-      '@cloud-ru/ds-skeleton': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-slider': 1.0.23(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-tag': 1.2.11(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-tooltip': 1.0.23(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-adaptive': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-bottom-sheet': 2.3.9(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-button': 1.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-calendar': 1.1.36(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-color-picker': 1.0.33(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-divider': 1.0.8(react@18.3.1)
+      '@cloud-ru/ds-dropdown': 1.2.13(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-field-decorator': 1.1.19(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-icons': 1.8.2(react@18.3.1)
+      '@cloud-ru/ds-input-private': 1.0.24(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-list': 3.2.7(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-loader': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-scroll': 1.0.11(react@18.3.1)
+      '@cloud-ru/ds-skeleton': 1.0.8(react@18.3.1)
+      '@cloud-ru/ds-slider': 1.0.25(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-tag': 1.2.13(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-tooltip': 1.0.24(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
       merge-refs: 2.0.1(@types/react@18.3.1)
       react-textarea-autosize: 8.5.9(@types/react@18.3.1)(react@18.3.1)
@@ -5943,71 +5963,78 @@ snapshots:
 
   '@cloud-ru/ds-figma-variables@3.1.5': {}
 
-  '@cloud-ru/ds-icon-predefined@1.0.8(react@18.3.1)':
+  '@cloud-ru/ds-icon-predefined@1.0.9(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
 
-  '@cloud-ru/ds-icons@1.8.1(react@18.3.1)':
+  '@cloud-ru/ds-icons@1.8.2(react@18.3.1)':
     dependencies:
       '@cloud-ru/ds-theme': 2.1.0
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
     transitivePeerDependencies:
       - react
 
-  '@cloud-ru/ds-info-block@1.0.8(react@18.3.1)':
+  '@cloud-ru/ds-icons@2.0.0(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-icon-predefined': 1.0.8(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-theme': 2.1.0
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
+    transitivePeerDependencies:
+      - react
+
+  '@cloud-ru/ds-info-block@1.0.9(react@18.3.1)':
+    dependencies:
+      '@cloud-ru/ds-icon-predefined': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
 
-  '@cloud-ru/ds-input-private@1.0.22(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-input-private@1.0.24(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-button': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-button': 1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-icons': 2.0.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@cloud-ru/ds-link@1.0.26(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-link@1.0.28(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-truncate-string': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-truncate-string': 1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@cloud-ru/ds-list@3.2.4(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-list@3.2.7(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-adaptive': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-bottom-sheet': 2.3.7(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-button': 1.0.10(react@18.3.1)
-      '@cloud-ru/ds-divider': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-drag-and-drop': 1.1.8(react@18.3.1)
-      '@cloud-ru/ds-dropdown': 1.2.11(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-info-block': 1.0.8(react@18.3.1)
-      '@cloud-ru/ds-loader': 1.0.8(react@18.3.1)
+      '@cloud-ru/ds-adaptive': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-bottom-sheet': 2.3.9(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-button': 1.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-divider': 1.0.8(react@18.3.1)
+      '@cloud-ru/ds-drag-and-drop': 1.1.9(react@18.3.1)
+      '@cloud-ru/ds-dropdown': 1.2.13(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-icons': 1.8.2(react@18.3.1)
+      '@cloud-ru/ds-info-block': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-loader': 1.0.9(react@18.3.1)
       '@cloud-ru/ds-locale': 1.0.0
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-portal-context': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-scroll': 1.0.10(react@18.3.1)
-      '@cloud-ru/ds-search-private': 1.0.26(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-toggles': 1.1.20(@types/react@18.3.1)(react@18.3.1)
-      '@cloud-ru/ds-truncate-string': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-portal-context': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-scroll': 1.0.11(react@18.3.1)
+      '@cloud-ru/ds-search-private': 1.0.28(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-toggles': 1.1.21(@types/react@18.3.1)(react@18.3.1)
+      '@cloud-ru/ds-truncate-string': 1.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       '@dnd-kit/core': 6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
       '@dnd-kit/utilities': 3.2.2(react@18.3.1)
-      '@tanstack/react-virtual': 3.14.31(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tanstack/react-virtual': 3.14.33(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       classnames: 2.5.1
       merge-refs: 2.0.1(@types/react@18.3.1)
     transitivePeerDependencies:
@@ -6015,29 +6042,29 @@ snapshots:
       - react
       - react-dom
 
-  '@cloud-ru/ds-list@3.2.6(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-list@3.2.8(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-adaptive': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-bottom-sheet': 2.3.7(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-button': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-divider': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-drag-and-drop': 1.1.8(react@18.3.1)
-      '@cloud-ru/ds-dropdown': 1.2.11(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-info-block': 1.0.8(react@18.3.1)
-      '@cloud-ru/ds-loader': 1.0.8(react@18.3.1)
+      '@cloud-ru/ds-adaptive': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-bottom-sheet': 2.3.9(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-button': 1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-divider': 1.0.8(react@18.3.1)
+      '@cloud-ru/ds-drag-and-drop': 1.1.9(react@18.3.1)
+      '@cloud-ru/ds-dropdown': 1.2.13(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-icons': 2.0.0(react@18.3.1)
+      '@cloud-ru/ds-info-block': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-loader': 1.0.9(react@18.3.1)
       '@cloud-ru/ds-locale': 1.0.0
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-portal-context': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-scroll': 1.0.10(react@18.3.1)
-      '@cloud-ru/ds-search-private': 1.0.26(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-toggles': 1.1.20(@types/react@18.3.1)(react@18.3.1)
-      '@cloud-ru/ds-truncate-string': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-portal-context': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-scroll': 1.0.11(react@18.3.1)
+      '@cloud-ru/ds-search-private': 1.0.28(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-toggles': 1.1.22(@types/react@18.3.1)(react@18.3.1)
+      '@cloud-ru/ds-truncate-string': 1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       '@dnd-kit/core': 6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react@18.3.1)
       '@dnd-kit/utilities': 3.2.2(react@18.3.1)
-      '@tanstack/react-virtual': 3.14.31(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tanstack/react-virtual': 3.14.33(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       classnames: 2.5.1
       merge-refs: 2.0.1(@types/react@18.3.1)
     transitivePeerDependencies:
@@ -6045,9 +6072,9 @@ snapshots:
       - react
       - react-dom
 
-  '@cloud-ru/ds-loader@1.0.8(react@18.3.1)':
+  '@cloud-ru/ds-loader@1.0.9(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
@@ -6056,34 +6083,34 @@ snapshots:
     dependencies:
       '@cloud-ru/ds-context-kit': 1.0.0
 
-  '@cloud-ru/ds-materials@2.0.6(react@18.3.1)':
+  '@cloud-ru/ds-materials@2.1.0(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
     transitivePeerDependencies:
       - react
 
-  '@cloud-ru/ds-modal@2.2.6(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-modal@2.2.8(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-adaptive': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-bottom-sheet': 2.3.7(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-loader': 1.0.8(react@18.3.1)
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-popup-private': 1.1.29(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-portal-context': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-scroll': 1.0.10(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-adaptive': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-bottom-sheet': 2.3.9(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-loader': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-popup-private': 1.1.31(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-portal-context': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-scroll': 1.0.11(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
       react-remove-scroll: 2.7.2(@types/react@18.3.1)(react@18.3.1)
-      tabbable: 6.5.2
+      tabbable: 6.5.3
     transitivePeerDependencies:
       - '@types/react'
       - react
       - react-dom
 
-  '@cloud-ru/ds-popover-private@1.1.7(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-popover-private@1.1.8(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-portal-context': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-portal-context': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       '@floating-ui/react': 0.27.20(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@types/react-is': 19.3.0
       classnames: 2.5.1
@@ -6092,43 +6119,43 @@ snapshots:
       - react
       - react-dom
 
-  '@cloud-ru/ds-popup-private@1.1.29(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-popup-private@1.1.31(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-button': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-truncate-string': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-button': 1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-icons': 2.0.0(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-truncate-string': 1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-typography': 1.0.3
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@cloud-ru/ds-portal-context@1.0.7(react@18.3.1)':
+  '@cloud-ru/ds-portal-context@1.0.9(react@18.3.1)':
     dependencies:
       '@cloud-ru/ds-context-kit': 1.0.0
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
     transitivePeerDependencies:
       - react
 
-  '@cloud-ru/ds-scroll@1.0.10(react@18.3.1)':
+  '@cloud-ru/ds-scroll@1.0.11(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
       overlayscrollbars: 2.17.1
       overlayscrollbars-react: 0.5.8(overlayscrollbars@2.17.1)(react@18.3.1)
     transitivePeerDependencies:
       - react
 
-  '@cloud-ru/ds-search-private@1.0.26(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-search-private@1.0.28(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-input-private': 1.0.22(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-loader': 1.0.8(react@18.3.1)
+      '@cloud-ru/ds-icons': 2.0.0(react@18.3.1)
+      '@cloud-ru/ds-input-private': 1.0.24(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-loader': 1.0.9(react@18.3.1)
       '@cloud-ru/ds-locale': 1.0.0
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
       merge-refs: 2.0.1(@types/react@18.3.1)
     transitivePeerDependencies:
@@ -6136,58 +6163,58 @@ snapshots:
       - react
       - react-dom
 
-  '@cloud-ru/ds-segment-control@2.0.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-segment-control@2.0.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-counter': 1.0.8(react@18.3.1)
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-truncate-string': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-counter': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-truncate-string': 1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@cloud-ru/ds-skeleton@1.0.7(react@18.3.1)':
+  '@cloud-ru/ds-skeleton@1.0.8(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
 
-  '@cloud-ru/ds-slider@1.0.23(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-slider@1.0.25(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-tooltip': 1.0.23(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-tooltip': 1.0.25(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
       rc-slider: 11.1.9(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@cloud-ru/ds-tabs@2.0.13(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-tabs@2.0.15(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-button': 1.0.10(react@18.3.1)
-      '@cloud-ru/ds-counter': 1.0.8(react@18.3.1)
-      '@cloud-ru/ds-divider': 1.0.7(react@18.3.1)
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-truncate-string': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-button': 1.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-counter': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-divider': 1.0.8(react@18.3.1)
+      '@cloud-ru/ds-icons': 1.8.2(react@18.3.1)
+      '@cloud-ru/ds-truncate-string': 1.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-typography': 1.0.3
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
       react-indiana-drag-scroll: 2.2.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@cloud-ru/ds-tag@1.2.11(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-tag@1.2.13(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-dropdown': 1.2.11(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-scroll': 1.0.10(react@18.3.1)
-      '@cloud-ru/ds-tooltip': 1.0.23(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-truncate-string': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-dropdown': 1.2.13(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-icons': 2.0.0(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-scroll': 1.0.11(react@18.3.1)
+      '@cloud-ru/ds-tooltip': 1.0.25(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-truncate-string': 1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - '@cloud-ru/ds-locale'
@@ -6200,47 +6227,80 @@ snapshots:
       '@cloud-ru/ds-context-kit': 1.0.0
       classnames: 2.5.1
 
-  '@cloud-ru/ds-toaster@1.1.12(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-toaster@1.1.18(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-link': 1.0.26(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-loader': 1.0.8(react@18.3.1)
+      '@cloud-ru/ds-icons': 1.8.2(react@18.3.1)
+      '@cloud-ru/ds-link': 1.0.28(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-list': 3.2.7(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-loader': 1.0.9(react@18.3.1)
       '@cloud-ru/ds-locale': 1.0.0
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-scroll': 1.0.10(react@18.3.1)
-      '@cloud-ru/ds-truncate-string': 1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-scroll': 1.0.11(react@18.3.1)
+      '@cloud-ru/ds-truncate-string': 1.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
+      - '@types/react'
       - react
       - react-dom
 
-  '@cloud-ru/ds-toggles@1.1.20(@types/react@18.3.1)(react@18.3.1)':
+  '@cloud-ru/ds-toggles@1.1.21(@types/react@18.3.1)(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-loader': 1.0.8(react@18.3.1)
-      '@cloud-ru/ds-materials': 2.0.6(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-icons': 1.8.2(react@18.3.1)
+      '@cloud-ru/ds-loader': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
       merge-refs: 2.0.1(@types/react@18.3.1)
     transitivePeerDependencies:
       - '@types/react'
       - react
 
-  '@cloud-ru/ds-tooltip@1.0.23(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-toggles@1.1.22(@types/react@18.3.1)(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-icons': 1.8.1(react@18.3.1)
-      '@cloud-ru/ds-popover-private': 1.1.7(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-icons': 2.0.0(react@18.3.1)
+      '@cloud-ru/ds-loader': 1.0.9(react@18.3.1)
+      '@cloud-ru/ds-materials': 2.1.0(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
+      classnames: 2.5.1
+      merge-refs: 2.0.1(@types/react@18.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
+      - react
+
+  '@cloud-ru/ds-tooltip@1.0.24(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+    dependencies:
+      '@cloud-ru/ds-icons': 1.8.2(react@18.3.1)
+      '@cloud-ru/ds-popover-private': 1.1.8(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
       - react-dom
 
-  '@cloud-ru/ds-truncate-string@1.1.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@cloud-ru/ds-tooltip@1.0.25(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@cloud-ru/ds-tooltip': 1.0.23(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@cloud-ru/ds-utils': 1.5.0(react@18.3.1)
+      '@cloud-ru/ds-icons': 2.0.0(react@18.3.1)
+      '@cloud-ru/ds-popover-private': 1.1.8(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
+      classnames: 2.5.1
+    transitivePeerDependencies:
+      - react
+      - react-dom
+
+  '@cloud-ru/ds-truncate-string@1.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+    dependencies:
+      '@cloud-ru/ds-tooltip': 1.0.24(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
+      classnames: 2.5.1
+    transitivePeerDependencies:
+      - react
+      - react-dom
+
+  '@cloud-ru/ds-truncate-string@1.1.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+    dependencies:
+      '@cloud-ru/ds-tooltip': 1.0.25(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@cloud-ru/ds-utils': 1.6.0(react@18.3.1)
       classnames: 2.5.1
     transitivePeerDependencies:
       - react
@@ -6250,24 +6310,24 @@ snapshots:
     dependencies:
       classnames: 2.5.1
 
-  '@cloud-ru/ds-utils@1.5.0(react@18.3.1)':
+  '@cloud-ru/ds-utils@1.6.0(react@18.3.1)':
     dependencies:
       react-swipeable: 7.0.2(react@18.3.1)
     transitivePeerDependencies:
       - react
 
-  '@cloud-ru/eslint-config@3.3.0(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3))(prettier@3.10.1)(typescript@6.0.3)(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)))':
+  '@cloud-ru/eslint-config@3.3.0(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3))(prettier@3.10.2)(typescript@6.0.3)(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)))':
     dependencies:
       '@eslint/js': 9.39.5
       '@typescript-eslint/parser': 8.74.0(eslint@9.39.5)(typescript@6.0.3)
-      '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3)(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)))
+      '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3)(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)))
       eslint: 9.39.5
       eslint-config-prettier: 10.1.9(eslint@9.39.5)
       eslint-import-resolver-typescript: 4.4.5(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5))(eslint@9.39.5)
       eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@4.4.5)(eslint@9.39.5)
       eslint-plugin-jsx-a11y: 6.10.2(eslint@9.39.5)
       eslint-plugin-no-only-tests: 3.4.0
-      eslint-plugin-prettier: 5.5.7(eslint-config-prettier@10.1.9(eslint@9.39.5))(eslint@9.39.5)(prettier@3.10.1)
+      eslint-plugin-prettier: 5.5.7(eslint-config-prettier@10.1.9(eslint@9.39.5))(eslint@9.39.5)(prettier@3.10.2)
       eslint-plugin-react: 7.37.5(eslint@9.39.5)
       eslint-plugin-react-hooks: 7.1.1(eslint@9.39.5)
       eslint-plugin-simple-import-sort: 12.1.1(eslint@9.39.5)
@@ -6291,13 +6351,13 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@cloud-ru/ft-config-lint-staged@1.3.0(eslint@9.39.5)(prettier@3.10.1)':
+  '@cloud-ru/ft-config-lint-staged@1.3.0(eslint@9.39.5)(prettier@3.10.2)':
     dependencies:
       '@cloud-ru/ft-config-oxfmt': 1.1.0
       lint-staged: 16.4.0
     optionalDependencies:
       eslint: 9.39.5
-      prettier: 3.10.1
+      prettier: 3.10.2
     transitivePeerDependencies:
       - svelte
       - vite-plus
@@ -6318,10 +6378,10 @@ snapshots:
       - supports-color
       - typescript
 
-  '@cloud-ru/ft-config-vitest@1.3.7(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))':
+  '@cloud-ru/ft-config-vitest@1.3.7(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))':
     dependencies:
       jsdom: 27.4.0
-      vitest: 4.1.12(@types/node@26.6.11)(jsdom@27.4.0)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
+      vitest: 4.1.12(@types/node@26.6.11)(jsdom@27.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
     transitivePeerDependencies:
       - '@edge-runtime/vm'
       - '@noble/hashes'
@@ -6341,7 +6401,7 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@crxjs/vite-plugin@3.0.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))':
+  '@crxjs/vite-plugin@3.0.0(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))':
     dependencies:
       '@webcomponents/custom-elements': 1.6.0
       acorn-walk: 8.3.5
@@ -6357,7 +6417,7 @@ snapshots:
       rollup: 4.60.1
       rxjs: 7.5.7
       tinyglobby: 0.2.17
-      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
     transitivePeerDependencies:
       - supports-color
 
@@ -6597,11 +6657,6 @@ snapshots:
       eslint: 9.39.5
       eslint-visitor-keys: 3.4.3
 
-  '@eslint-community/eslint-utils@4.9.1(eslint@9.39.5)':
-    dependencies:
-      eslint: 9.39.5
-      eslint-visitor-keys: 3.4.3
-
   '@eslint-community/regexpp@4.12.4': {}
 
   '@eslint/compat@2.1.1(eslint@9.39.5)':
@@ -6676,7 +6731,7 @@ snapshots:
       '@floating-ui/utils': 0.2.12
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
-      tabbable: 6.5.2
+      tabbable: 6.5.3
 
   '@floating-ui/utils@0.2.12': {}
 
@@ -6803,9 +6858,9 @@ snapshots:
 
   '@pkgr/core@0.3.6': {}
 
-  '@playwright/test@1.65.1':
+  '@playwright/test@1.65.2':
     dependencies:
-      playwright: 1.65.1
+      playwright: 1.65.2
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
     optional: true
@@ -6858,6 +6913,8 @@ snapshots:
     optional: true
 
   '@rolldown/pluginutils@1.1.1': {}
+
+  '@rolldown/pluginutils@1.1.2': {}
 
   '@rollup/pluginutils@5.3.0(rollup@4.60.1)':
     dependencies:
@@ -7039,13 +7096,13 @@ snapshots:
       - supports-color
       - typescript
 
-  '@tanstack/react-virtual@3.14.31(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@tanstack/react-virtual@3.14.33(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@tanstack/virtual-core': 3.19.16
+      '@tanstack/virtual-core': 3.19.18
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
 
-  '@tanstack/virtual-core@3.19.16': {}
+  '@tanstack/virtual-core@3.19.18': {}
 
   '@types/chai@5.2.3':
     dependencies:
@@ -7123,53 +7180,41 @@ snapshots:
       - '@typescript/native'
       - supports-color
 
-  '@typescript-eslint/project-service@8.59.4(typescript@6.0.3)':
-    dependencies:
-      '@typescript-eslint/tsconfig-utils': 8.74.0(typescript@6.0.3)
-      '@typescript-eslint/types': 8.74.0
-      debug: 4.4.3
-      typescript: 6.0.3
-    transitivePeerDependencies:
-      - supports-color
-
   '@typescript-eslint/project-service@8.74.0(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/tsconfig-utils': 8.74.0(typescript@6.0.3)
-      '@typescript-eslint/types': 8.74.0
+      '@typescript-eslint/types': 8.75.0
       debug: 4.4.3
       typescript: 6.0.3
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/scope-manager@8.59.4':
+  '@typescript-eslint/project-service@8.75.0(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/types': 8.59.4
-      '@typescript-eslint/visitor-keys': 8.59.4
+      '@typescript-eslint/tsconfig-utils': 8.75.0(typescript@6.0.3)
+      '@typescript-eslint/types': 8.75.0
+      debug: 4.4.3
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - supports-color
 
   '@typescript-eslint/scope-manager@8.74.0':
     dependencies:
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/visitor-keys': 8.74.0
 
-  '@typescript-eslint/tsconfig-utils@8.59.4(typescript@6.0.3)':
+  '@typescript-eslint/scope-manager@8.75.0':
     dependencies:
-      typescript: 6.0.3
+      '@typescript-eslint/types': 8.75.0
+      '@typescript-eslint/visitor-keys': 8.75.0
 
   '@typescript-eslint/tsconfig-utils@8.74.0(typescript@6.0.3)':
     dependencies:
       typescript: 6.0.3
 
-  '@typescript-eslint/type-utils@8.59.4(eslint@9.39.5)(typescript@6.0.3)':
+  '@typescript-eslint/tsconfig-utils@8.75.0(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/types': 8.59.4
-      '@typescript-eslint/typescript-estree': 8.59.4(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.59.4(eslint@9.39.5)(typescript@6.0.3)
-      debug: 4.4.3
-      eslint: 9.39.5
-      ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
-    transitivePeerDependencies:
-      - supports-color
 
   '@typescript-eslint/type-utils@8.74.0(eslint@9.39.5)(typescript@6.0.3)':
     dependencies:
@@ -7184,24 +7229,22 @@ snapshots:
       - '@typescript/native'
       - supports-color
 
-  '@typescript-eslint/types@8.59.4': {}
-
-  '@typescript-eslint/types@8.74.0': {}
-
-  '@typescript-eslint/typescript-estree@8.59.4(typescript@6.0.3)':
+  '@typescript-eslint/type-utils@8.75.0(eslint@9.39.5)(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/project-service': 8.59.4(typescript@6.0.3)
-      '@typescript-eslint/tsconfig-utils': 8.59.4(typescript@6.0.3)
-      '@typescript-eslint/types': 8.59.4
-      '@typescript-eslint/visitor-keys': 8.59.4
+      '@typescript-eslint/types': 8.75.0
+      '@typescript-eslint/typescript-estree': 8.75.0(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@9.39.5)(typescript@6.0.3)
       debug: 4.4.3
-      minimatch: 9.0.9
-      semver: 7.8.6
-      tinyglobby: 0.2.17
+      eslint: 9.39.5
       ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
     transitivePeerDependencies:
+      - '@typescript/native'
       - supports-color
+
+  '@typescript-eslint/types@8.74.0': {}
+
+  '@typescript-eslint/types@8.75.0': {}
 
   '@typescript-eslint/typescript-estree@8.74.0(typescript@6.0.3)':
     dependencies:
@@ -7218,13 +7261,17 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/utils@8.59.4(eslint@9.39.5)(typescript@6.0.3)':
+  '@typescript-eslint/typescript-estree@8.75.0(typescript@6.0.3)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.9.1(eslint@9.39.5)
-      '@typescript-eslint/scope-manager': 8.59.4
-      '@typescript-eslint/types': 8.59.4
-      '@typescript-eslint/typescript-estree': 8.59.4(typescript@6.0.3)
-      eslint: 9.39.5
+      '@typescript-eslint/project-service': 8.75.0(typescript@6.0.3)
+      '@typescript-eslint/tsconfig-utils': 8.75.0(typescript@6.0.3)
+      '@typescript-eslint/types': 8.75.0
+      '@typescript-eslint/visitor-keys': 8.75.0
+      debug: 4.4.3
+      minimatch: 9.0.9
+      semver: 7.8.6
+      tinyglobby: 0.2.17
+      ts-api-utils: 2.5.0(typescript@6.0.3)
       typescript: 6.0.3
     transitivePeerDependencies:
       - supports-color
@@ -7241,14 +7288,26 @@ snapshots:
       - '@typescript/native'
       - supports-color
 
-  '@typescript-eslint/visitor-keys@8.59.4':
+  '@typescript-eslint/utils@8.75.0(eslint@9.39.5)(typescript@6.0.3)':
     dependencies:
-      '@typescript-eslint/types': 8.59.4
-      eslint-visitor-keys: 5.0.1
+      '@eslint-community/eslint-utils': 4.10.1(eslint@9.39.5)
+      '@typescript-eslint/scope-manager': 8.75.0
+      '@typescript-eslint/types': 8.75.0
+      '@typescript-eslint/typescript-estree': 8.75.0(typescript@6.0.3)
+      eslint: 9.39.5
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
 
   '@typescript-eslint/visitor-keys@8.74.0':
     dependencies:
       '@typescript-eslint/types': 8.74.0
+      eslint-visitor-keys: 5.0.1
+
+  '@typescript-eslint/visitor-keys@8.75.0':
+    dependencies:
+      '@typescript-eslint/types': 8.75.0
       eslint-visitor-keys: 5.0.1
 
   '@unrs/resolver-binding-android-arm-eabi@1.13.0':
@@ -7314,20 +7373,20 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.13.0':
     optional: true
 
-  '@vitejs/plugin-react@6.3.1(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))':
+  '@vitejs/plugin-react@6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
 
-  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3)(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)))':
+  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3)(vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)))':
     dependencies:
       '@typescript-eslint/scope-manager': 8.74.0
-      '@typescript-eslint/utils': 8.74.0(eslint@9.39.5)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@9.39.5)(typescript@6.0.3)
       eslint: 9.39.5
     optionalDependencies:
       '@typescript-eslint/eslint-plugin': 8.74.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3)
       typescript: 6.0.3
-      vitest: 4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
+      vitest: 4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
@@ -7341,13 +7400,13 @@ snapshots:
       chai: 6.3.0
       tinyrainbow: 3.2.0
 
-  '@vitest/mocker@4.1.12(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))':
+  '@vitest/mocker@4.1.12(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -7624,6 +7683,8 @@ snapshots:
 
   chalk@5.6.2: {}
 
+  chalk@6.0.1: {}
+
   classnames@2.5.1: {}
 
   cli-cursor@5.0.0:
@@ -7657,14 +7718,14 @@ snapshots:
 
   commander@7.2.0: {}
 
-  concurrently@10.0.7:
+  concurrently@10.1.0:
     dependencies:
-      chalk: 5.6.2
+      chalk: 6.0.1
       rxjs: 7.8.2
       shell-quote: 1.12.0
-      supports-color: 10.2.2
+      supports-color: 11.0.0
       tree-kill: 1.2.2
-      yargs: 18.0.0
+      yargs: 18.2.0
 
   convert-source-map@1.9.0: {}
 
@@ -8092,14 +8153,15 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-effector@0.19.0(eslint@9.39.5)(typescript@6.0.3):
+  eslint-plugin-effector@0.20.0(eslint@9.39.5)(typescript@6.0.3):
     dependencies:
-      '@typescript-eslint/type-utils': 8.59.4(eslint@9.39.5)(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.59.4(eslint@9.39.5)(typescript@6.0.3)
+      '@typescript-eslint/type-utils': 8.75.0(eslint@9.39.5)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.75.0(eslint@9.39.5)(typescript@6.0.3)
       eslint: 9.39.5
       esquery: 1.7.0
       typescript: 6.0.3
     transitivePeerDependencies:
+      - '@typescript/native'
       - supports-color
 
   eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@4.4.5)(eslint@9.39.5):
@@ -8152,10 +8214,10 @@ snapshots:
 
   eslint-plugin-no-only-tests@3.4.0: {}
 
-  eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.9(eslint@9.39.5))(eslint@9.39.5)(prettier@3.10.1):
+  eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.9(eslint@9.39.5))(eslint@9.39.5)(prettier@3.10.2):
     dependencies:
       eslint: 9.39.5
-      prettier: 3.10.1
+      prettier: 3.10.2
       prettier-linter-helpers: 1.0.1
       synckit: 0.12.3
     optionalDependencies:
@@ -9202,11 +9264,11 @@ snapshots:
     dependencies:
       pngjs: 7.0.0
 
-  playwright-core@1.65.1: {}
+  playwright-core@1.65.2: {}
 
-  playwright@1.65.1:
+  playwright@1.65.2:
     dependencies:
-      playwright-core: 1.65.1
+      playwright-core: 1.65.2
 
   pngjs@7.0.0: {}
 
@@ -9248,7 +9310,7 @@ snapshots:
     dependencies:
       fast-diff: 1.3.0
 
-  prettier@3.10.1: {}
+  prettier@3.10.2: {}
 
   process-nextick-args@2.0.1: {}
 
@@ -9315,7 +9377,7 @@ snapshots:
 
   react-is@19.3.1: {}
 
-  react-remove-scroll-bar@2.3.8(@types/react@18.3.1)(react@18.3.1):
+  react-remove-scroll-bar@2.3.9(@types/react@18.3.1)(react@18.3.1):
     dependencies:
       react: 18.3.1
       react-style-singleton: 2.2.3(@types/react@18.3.1)(react@18.3.1)
@@ -9326,7 +9388,7 @@ snapshots:
   react-remove-scroll@2.7.2(@types/react@18.3.1)(react@18.3.1):
     dependencies:
       react: 18.3.1
-      react-remove-scroll-bar: 2.3.8(@types/react@18.3.1)(react@18.3.1)
+      react-remove-scroll-bar: 2.3.9(@types/react@18.3.1)(react@18.3.1)
       react-style-singleton: 2.2.3(@types/react@18.3.1)(react@18.3.1)
       tslib: 2.9.1
       use-callback-ref: 1.3.3(@types/react@18.3.1)(react@18.3.1)
@@ -9450,7 +9512,7 @@ snapshots:
   rolldown@1.3.4:
     dependencies:
       '@oxc-project/types': 0.160.0
-      '@rolldown/pluginutils': 1.1.1
+      '@rolldown/pluginutils': 1.1.2
     optionalDependencies:
       '@rolldown/binding-android-arm-eabi': 1.3.4
       '@rolldown/binding-android-arm64': 1.3.4
@@ -9848,7 +9910,7 @@ snapshots:
 
   stylis@4.2.0: {}
 
-  supports-color@10.2.2: {}
+  supports-color@11.0.0: {}
 
   supports-color@7.2.0:
     dependencies:
@@ -9882,7 +9944,7 @@ snapshots:
       '@dual-bundle/import-meta-resolve': 4.2.1
       '@pkgr/core': 0.3.6
 
-  tabbable@6.5.2: {}
+  tabbable@6.5.3: {}
 
   table@6.9.0:
     dependencies:
@@ -10111,28 +10173,28 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  vite-plugin-svgr@5.2.0(rollup@4.60.1)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)):
+  vite-plugin-svgr@5.2.0(rollup@4.60.1)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)):
     dependencies:
       '@rollup/pluginutils': 5.3.0(rollup@4.60.1)
       '@svgr/core': 8.1.0(typescript@6.0.3)
       '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(typescript@6.0.3))
-      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
     transitivePeerDependencies:
       - rollup
       - supports-color
       - typescript
 
-  vite-tsconfig-paths@6.1.1(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)):
+  vite-tsconfig-paths@6.1.1(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)):
     dependencies:
       debug: 4.4.3
       globrex: 0.1.2
       tsconfck: 3.1.6(typescript@6.0.3)
-      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
     transitivePeerDependencies:
       - supports-color
       - typescript
 
-  vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3):
+  vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.4
@@ -10147,10 +10209,10 @@ snapshots:
       terser: 5.51.4
       yaml: 1.10.3
 
-  vitest@4.1.12(@types/node@26.6.11)(jsdom@27.4.0)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)):
+  vitest@4.1.12(@types/node@26.6.11)(jsdom@27.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
+      '@vitest/mocker': 4.1.12(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -10167,7 +10229,7 @@ snapshots:
       tinyexec: 1.4.0
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.0
-      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 26.6.11
@@ -10175,10 +10237,10 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)):
+  vitest@4.1.12(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
+      '@vitest/mocker': 4.1.12(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -10195,7 +10257,7 @@ snapshots:
       tinyexec: 1.4.0
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.0
-      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.27.2)(terser@5.51.4)(yaml@1.10.3)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 26.6.11
@@ -10318,12 +10380,12 @@ snapshots:
 
   yargs-parser@22.0.0: {}
 
-  yargs@18.0.0:
+  yargs@18.2.0:
     dependencies:
       cliui: 9.0.1
       escalade: 3.2.0
       get-caller-file: 2.0.5
-      string-width: 7.2.0
+      string-width: 8.3.0
       y18n: 5.0.8
       yargs-parser: 22.0.0
 
