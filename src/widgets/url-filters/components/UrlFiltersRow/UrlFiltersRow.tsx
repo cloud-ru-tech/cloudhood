@@ -62,6 +62,7 @@ export function UrlFiltersRow({ onMove, ...props }: UrlFiltersRowProps) {
 
       <S.UrlFilterFieldWrapper>
         <Tooltip
+          data-test-id='url-filter-validation-tooltip'
           tip={(() => {
             if (!isValueFormatVerified) {
               return 'Incorrect format for filter value';

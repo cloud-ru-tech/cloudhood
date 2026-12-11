@@ -8,5 +8,14 @@ import { copyActiveProfileRequestHeaders } from '#features/copy-active-request-h
 export function CopyActiveRequestHeaders() {
   const [handleCopyRequestHeaders] = useUnit([copyActiveProfileRequestHeaders]);
 
-  return <Button view='function' appearance='neutral' size='l' icon={<CopySVG />} onClick={handleCopyRequestHeaders} />;
+  return (
+    <Button
+      data-test-id='copy-active-request-headers-button'
+      view='function'
+      appearance='neutral'
+      size='l'
+      icon={<CopySVG />}
+      onClick={handleCopyRequestHeaders}
+    />
+  );
 }

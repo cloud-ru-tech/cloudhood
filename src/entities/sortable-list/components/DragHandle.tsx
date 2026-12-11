@@ -40,7 +40,14 @@ export function DragHandle({
         }
       }}
     >
-      <Button view='function' appearance='neutral' disabled={disabled} size={size} icon={icon} />
+      <Button
+        data-test-id='drag-handle-button'
+        view='function'
+        appearance='neutral'
+        disabled={disabled}
+        size={size}
+        icon={icon}
+      />
     </span>
   );
 }

@@ -29,7 +29,12 @@ export function SetRequestProfile({ profileId, index, isSelected, profileName }:
       backgroundColor={color.background}
       data-test-id='profile-select'
     >
-      <Tooltip tip={profileName} placement='right' {...(profileName ? {} : { open: false })}>
+      <Tooltip
+        data-test-id='profile-name-tooltip'
+        tip={profileName}
+        placement='right'
+        {...(profileName ? {} : { open: false })}
+      >
         {profileNameAbbreviation.length === 0 ? index + 1 : profileNameAbbreviation}
       </Tooltip>
     </S.Circle>

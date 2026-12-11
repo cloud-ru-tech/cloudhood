@@ -25,6 +25,7 @@ export function UrlFiltersActions() {
         Request URL filters
       </Typography>
       <Tooltip
+        data-test-id='url-filters-help-tooltip'
         tip={
           <S.Ul>
             <S.Li>example.com - exact domain match</S.Li>

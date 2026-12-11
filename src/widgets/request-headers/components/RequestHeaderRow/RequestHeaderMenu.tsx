@@ -30,6 +30,7 @@ export function RequestHeaderMenu({ id, name, value }: RequestHeader) {
 
   return (
     <S.StyledDroplist
+      data-test-id='request-header-menu'
       open={isOpen}
       onOpenChange={setIsOpen}
       placement='bottom-end'
@@ -37,19 +38,22 @@ export function RequestHeaderMenu({ id, name, value }: RequestHeader) {
       items={[
         {
           id: 'duplicate-value',
-          content: { label: 'Duplicate' },
+          'data-test-id': 'request-header-menu-duplicate-value',
+          content: { 'data-test-id': 'request-header-menu-duplicate-value-label', label: 'Duplicate' },
           beforeContent: <DuplicateSVG />,
           onClick: () => handleDuplicate(id),
         },
         {
           id: 'copy-value',
-          content: { label: 'Copy' },
+          'data-test-id': 'request-header-menu-copy-value',
+          content: { 'data-test-id': 'request-header-menu-copy-value-label', label: 'Copy' },
           beforeContent: <CopySVG />,
           onClick: handleCopy,
         },
         {
           id: 'clear-value',
-          content: { label: 'Clear Value' },
+          'data-test-id': 'request-header-menu-clear-value',
+          content: { 'data-test-id': 'request-header-menu-clear-value-label', label: 'Clear Value' },
           beforeContent: <CrossSVG />,
           onClick: () => handleClear(id),
         },

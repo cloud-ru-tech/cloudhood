@@ -36,18 +36,33 @@ export function ProfileActions() {
   return (
     <S.Content>
       <Tabs value={activeTab} onChange={onTabChange}>
-        <Tabs.TabBar>
-          <Tabs.Tab counter={getCounterProps(activeRequestHeadersCount)} label='Headers' value='headers' />
-          <Tabs.Tab counter={getCounterProps(activeRequestCookiesCount)} label='Request cookies' value='cookies' />
-          <Tabs.Tab label='URL Filters' counter={getCounterProps(activeUrlFiltersCount)} value='url-filters' />
+        <Tabs.TabBar data-test-id='profile-actions-tab-bar'>
+          <Tabs.Tab
+            counter={getCounterProps(activeRequestHeadersCount)}
+            data-test-id='headers-tab'
+            label='Headers'
+            value='headers'
+          />
+          <Tabs.Tab
+            counter={getCounterProps(activeRequestCookiesCount)}
+            data-test-id='cookies-tab'
+            label='Request cookies'
+            value='cookies'
+          />
+          <Tabs.Tab
+            data-test-id='url-filters-tab'
+            label='URL Filters'
+            counter={getCounterProps(activeUrlFiltersCount)}
+            value='url-filters'
+          />
         </Tabs.TabBar>
-        <Tabs.TabContent value='headers'>
+        <Tabs.TabContent data-test-id='headers-tab-content' value='headers'>
           <RequestHeadersActions />
         </Tabs.TabContent>
-        <Tabs.TabContent value='cookies'>
+        <Tabs.TabContent data-test-id='cookies-tab-content' value='cookies'>
           <CookiesActions />
         </Tabs.TabContent>
-        <Tabs.TabContent value='url-filters'>
+        <Tabs.TabContent data-test-id='url-filters-tab-content' value='url-filters'>
           <UrlFiltersActions />
         </Tabs.TabContent>
       </Tabs>
