@@ -82,6 +82,7 @@ export function RequestHeaderRow({ onMove, isStuck, ...props }: RequestHeaderRow
 
       {isStuck && (
         <Tooltip
+          data-test-id='header-stuck-warning-tooltip'
           tip="This header couldn't be applied by Chrome. Try toggling it or restarting the browser."
           placement='top'
         >
@@ -93,6 +94,7 @@ export function RequestHeaderRow({ onMove, isStuck, ...props }: RequestHeaderRow
 
       <S.HeaderFieldWrapper grow={216}>
         <Tooltip
+          data-test-id='header-name-validation-tooltip'
           open={headerNameFocused && name.length > 0 && !isNameFormatVerified}
           tip='Header names may only include Latin characters without spaces and these special symbols: (),/:;<=>?@[]{}")'
           placement='top'
@@ -117,6 +119,7 @@ export function RequestHeaderRow({ onMove, isStuck, ...props }: RequestHeaderRow
 
       <S.HeaderFieldWrapper grow={205}>
         <Tooltip
+          data-test-id='header-value-validation-tooltip'
           tip='Incorrect format for header value'
           placement='top'
           open={value.length > 0 && !isValueFormatVerified}

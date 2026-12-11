@@ -30,6 +30,7 @@ export function RequestCookieMenu({ id, name, value }: RequestCookie) {
 
   return (
     <S.StyledDroplist
+      data-test-id='request-cookie-menu'
       open={isOpen}
       onOpenChange={setIsOpen}
       placement='bottom-end'
@@ -37,19 +38,22 @@ export function RequestCookieMenu({ id, name, value }: RequestCookie) {
       items={[
         {
           id: 'duplicate-value',
-          content: { label: 'Duplicate' },
+          'data-test-id': 'request-cookie-menu-duplicate-value',
+          content: { 'data-test-id': 'request-cookie-menu-duplicate-value-label', label: 'Duplicate' },
           beforeContent: <DuplicateSVG />,
           onClick: () => handleDuplicate(id),
         },
         {
           id: 'copy-value',
-          content: { label: 'Copy' },
+          'data-test-id': 'request-cookie-menu-copy-value',
+          content: { 'data-test-id': 'request-cookie-menu-copy-value-label', label: 'Copy' },
           beforeContent: <CopySVG />,
           onClick: handleCopy,
         },
         {
           id: 'clear-value',
-          content: { label: 'Clear Value' },
+          'data-test-id': 'request-cookie-menu-clear-value',
+          content: { 'data-test-id': 'request-cookie-menu-clear-value-label', label: 'Clear Value' },
           beforeContent: <CrossSVG />,
           onClick: () => handleClear(id),
         },

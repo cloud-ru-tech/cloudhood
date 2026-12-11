@@ -58,6 +58,7 @@ export function ProfileNameField() {
       <S.TitleWrapper>
         {isEdited ? (
           <FieldText
+            data-test-id='profile-name-input'
             size='l'
             inputMode='text'
             ref={inputRef}
@@ -69,7 +70,7 @@ export function ProfileNameField() {
             showClearButton={false}
           />
         ) : (
-          <S.Title text={profileName} maxLines={1} />
+          <S.Title data-test-id='profile-name-title' text={profileName} maxLines={1} />
         )}
       </S.TitleWrapper>
 

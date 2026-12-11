@@ -9,11 +9,11 @@ export function showToast(info: NotificationInfo) {
 
   switch (info.variant) {
     case NotificationVariant.ImportProfileSuccess:
-      return toaster.userAction.success({ label: info.message });
+      return toaster.userAction.success({ label: info.message, 'data-test-id': 'notification-success' });
     case NotificationVariant.ImportProfileError:
-      return toaster.userAction.error({ label: info.message });
+      return toaster.userAction.error({ label: info.message, 'data-test-id': 'notification-error' });
     case NotificationVariant.Default:
     default:
-      return toaster.userAction.neutral({ label: info.message });
+      return toaster.userAction.neutral({ label: info.message, 'data-test-id': 'notification-default' });
   }
 }
