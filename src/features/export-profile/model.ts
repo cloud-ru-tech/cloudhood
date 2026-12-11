@@ -66,7 +66,8 @@ export const $profilesNameOptions = combine(
   (requestProfiles, selectedExportProfileIdList) =>
     requestProfiles.map((p, index) => ({
       id: p.id,
-      content: { label: `Profile ${index + 1}` },
+      'data-test-id': `export-profile-option-${p.id}`,
+      content: { 'data-test-id': `export-profile-option-${p.id}-label`, label: `Profile ${index + 1}` },
       disabled: selectedExportProfileIdList.length === 1 && selectedExportProfileIdList[0] === p.id,
     })),
   { skipVoid: false },

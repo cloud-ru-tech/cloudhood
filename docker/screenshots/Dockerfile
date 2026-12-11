@@ -1,6 +1,6 @@
 # Keep this tag aligned with @playwright/test. The image sets
 # PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD, so a newer test runner cannot fetch browsers.
-FROM mcr.microsoft.com/playwright:v1.65.1-noble
+FROM mcr.microsoft.com/playwright:v1.65.2-noble
 
 # Playwright images ship Node without Corepack; install pnpm explicitly.
 RUN npm install -g pnpm@10.10.0

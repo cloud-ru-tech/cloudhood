@@ -62,6 +62,7 @@ export function RequestCookieRow({ onMove, ...props }: RequestCookieRowProps) {
 
       <S.CookieFieldWrapper grow={216}>
         <Tooltip
+          data-test-id='cookie-name-validation-tooltip'
           open={cookieNameFocused && name.length > 0 && !isNameFormatVerified}
           tip='Cookie names may only include ASCII characters without spaces, semicolons, or equals signs'
           placement='top'
@@ -85,6 +86,7 @@ export function RequestCookieRow({ onMove, ...props }: RequestCookieRowProps) {
 
       <S.CookieFieldWrapper grow={205}>
         <Tooltip
+          data-test-id='cookie-value-validation-tooltip'
           tip='Incorrect format for cookie value'
           placement='top'
           open={value.length > 0 && !isValueFormatVerified}

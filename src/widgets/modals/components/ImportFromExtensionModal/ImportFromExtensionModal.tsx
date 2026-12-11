@@ -65,7 +65,12 @@ export function ImportFromExtensionModal() {
   }, [errorPosition, isError]);
 
   const menuItems = useMemo(
-    () => Object.entries(Extensions).map(([key, value]) => ({ id: value, content: { label: key } })),
+    () =>
+      Object.entries(Extensions).map(([key, value]) => ({
+        id: value,
+        'data-test-id': `import-extension-option-${value}`,
+        content: { 'data-test-id': `import-extension-option-${value}-label`, label: key },
+      })),
     [],
   );
 
@@ -94,13 +99,19 @@ export function ImportFromExtensionModal() {
 
   return (
     <Modal
+      data-test-id='import-from-extension-modal'
       open
       onClose={handleImportFromExtensionModalClosed}
       title='Import from other extension'
       content={
-        <S.DropZone onFilesUpload={handleProfileLoaded} content='Drop files to upload'>
+        <S.DropZone
+          data-test-id='import-from-extension-dropzone'
+          onFilesUpload={handleProfileLoaded}
+          content='Drop files to upload'
+        >
           <S.Wrapper>
             <FieldSelect
+              data-test-id='import-extension-select'
               size='l'
               selection='single'
               label='Other extension'
@@ -111,6 +122,7 @@ export function ImportFromExtensionModal() {
             />
 
             <FieldTextArea
+              data-test-id='field-textarea'
               size='l'
               ref={textFieldRef}
               label='JSON'
@@ -124,8 +136,13 @@ export function ImportFromExtensionModal() {
           <input ref={loadFileRef} type='file' hidden onChange={handleFileInputChange} />
         </S.DropZone>
       }
-      approveButton={{ label: 'Import', onClick: handleProfileImported }}
+      approveButton={{
+        'data-test-id': 'import-from-extension-button',
+        label: 'Import',
+        onClick: handleProfileImported,
+      }}
       additionalButton={{
+        'data-test-id': 'import-from-extension-load-file-button',
         label: 'Load file',
         icon: <UploadSVG />,
         iconPosition: 'after',

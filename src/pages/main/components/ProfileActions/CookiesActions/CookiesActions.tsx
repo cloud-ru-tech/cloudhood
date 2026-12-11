@@ -29,6 +29,7 @@ export function CookiesActions() {
         Request cookies
       </Typography>
       <Tooltip
+        data-test-id='request-cookies-help-tooltip'
         tip={
           <S.Ul>
             <S.Li>Cookies are added to existing browser cookies for matching URLs</S.Li>

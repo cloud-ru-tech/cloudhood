@@ -39,6 +39,7 @@ export function RemoveAllRequestCookies() {
         data-test-id='remove-all-request-cookies-button'
       />
       <Modal
+        data-test-id='remove-all-request-cookies-modal'
         open={isOpen}
         onClose={handleClose}
         title='Remove all request cookies'
@@ -47,8 +48,17 @@ export function RemoveAllRequestCookies() {
             All request cookies will be removed from the list. Do you really want to remove cookies?
           </Typography>
         }
-        approveButton={{ onClick: handleRemove, label: 'Delete', appearance: 'critical' }}
-        cancelButton={{ onClick: handleClose, label: 'Cancel' }}
+        approveButton={{
+          'data-test-id': 'confirm-remove-all-request-cookies-button',
+          onClick: handleRemove,
+          label: 'Delete',
+          appearance: 'critical',
+        }}
+        cancelButton={{
+          'data-test-id': 'cancel-remove-all-request-cookies-button',
+          onClick: handleClose,
+          label: 'Cancel',
+        }}
       />
     </>
   );

@@ -30,6 +30,7 @@ export function UrlFiltersMenu({ id, value }: UrlFilter) {
 
   return (
     <S.StyledDroplist
+      data-test-id='url-filter-menu'
       open={isOpen}
       onOpenChange={setIsOpen}
       placement='bottom-end'
@@ -37,19 +38,22 @@ export function UrlFiltersMenu({ id, value }: UrlFilter) {
       items={[
         {
           id: 'duplicate-value',
-          content: { label: 'Duplicate' },
+          'data-test-id': 'url-filter-menu-duplicate-value',
+          content: { 'data-test-id': 'url-filter-menu-duplicate-value-label', label: 'Duplicate' },
           beforeContent: <DuplicateSVG />,
           onClick: () => handleDuplicate(id),
         },
         {
           id: 'copy-value',
-          content: { label: 'Copy' },
+          'data-test-id': 'url-filter-menu-copy-value',
+          content: { 'data-test-id': 'url-filter-menu-copy-value-label', label: 'Copy' },
           beforeContent: <CopySVG />,
           onClick: handleCopy,
         },
         {
           id: 'clear-value',
-          content: { label: 'Clear Value' },
+          'data-test-id': 'url-filter-menu-clear-value',
+          content: { 'data-test-id': 'url-filter-menu-clear-value-label', label: 'Clear Value' },
           beforeContent: <CrossSVG />,
           onClick: () => handleClear(id),
         },
