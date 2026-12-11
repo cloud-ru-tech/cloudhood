@@ -1,4 +1,4 @@
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 import fs from 'fs-extra';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -31,22 +31,29 @@ const EXCLUDE_PATTERNS = [
   'tests',
 ];
 
+// Files required to reproduce the extension build
+const REQUIRED_FILES = [
+  'package.json',
+  'pnpm-lock.yaml',
+  'tsconfig.json',
+  'vite.config.ts',
+  'vite.background.config.ts',
+  'manifest.chromium.json',
+  'manifest.firefox.json',
+];
+
 // Specific files to include at the project root
 const INCLUDE_FILES = [
-  'package.json',
-  'package-lock.json',
+  ...REQUIRED_FILES,
   'README.md',
   'LICENSE',
   'CODEOWNERS',
   'RELEASE_SETUP.md',
   'RELEASE_SETUP.ru.md',
-  'tsconfig.json',
-  'webpack.config.js',
   'lint-staged.config.mjs',
   'stylelint.config.cjs',
   'vitest.config.ts',
-  'manifest.chromium.json',
-  'manifest.firefox.json',
+  'BUILD_INSTRUCTIONS.md',
 ];
 
 // Directories to include
@@ -68,13 +75,13 @@ async function createBuildInstructions() {
 
 ## System Requirements
 
-- Node.js 18 or higher
-- pnpm 10.10.0 or higher
+- Node.js 24
+- pnpm 10.10.0
 
 ## Install Dependencies
 
 \`\`\`bash
-pnpm install
+pnpm install --frozen-lockfile
 \`\`\`
 
 ## Build the Extension
@@ -91,7 +98,7 @@ The built extension will be located in \`build/firefox/\`.
 
 - \`pnpm lint\` - lint the codebase
 - \`pnpm test:unit\` - run unit tests
-- \`pnpm start:firefox\` - start Firefox development mode
+- \`pnpm dev:firefox\` - start Firefox development mode
 - \`pnpm build:chromium\` - build for Chromium/Chrome
 
 ## Project Structure
@@ -100,8 +107,11 @@ The built extension will be located in \`build/firefox/\`.
 - \`scripts/\` - build scripts
 - \`manifest.firefox.json\` - Firefox manifest
 - \`manifest.chromium.json\` - Chromium manifest
-- \`webpack.config.js\` - Webpack configuration
+- \`vite.config.ts\` - Vite configuration
+- \`vite.background.config.ts\` - background worker build configuration
 - \`tsconfig.json\` - TypeScript configuration
+- \`pnpm-lock.yaml\` - locked dependencies
+- \`patches/\` - dependency patches
 
 ## Configuration Files
 
@@ -112,7 +122,7 @@ The built extension will be located in \`build/firefox/\`.
 ## Notes
 
 This archive contains the full CloudHood extension source code.
-All dependencies are listed in package.json and installed automatically when running \`pnpm install\`.
+Dependencies are locked in pnpm-lock.yaml and installed by running \`pnpm install --frozen-lockfile\`.
 
 The extension supports both Firefox and Chromium browsers.
 Separate manifests are used for each browser type.
@@ -122,7 +132,7 @@ Separate manifests are used for each browser type.
   console.log('✓ BUILD_INSTRUCTIONS.md');
 }
 
-async function createSourcesArchive() {
+async function createSourcesArchive(requiredFiles) {
   console.log('📦 Creating source archive...');
 
   const archiveName = `cloudhood-firefox-sources.zip`;
@@ -135,13 +145,13 @@ async function createSourcesArchive() {
     }
 
     // Build the list of files to archive
-    const filesToArchive = [];
+    const filesToArchive = new Set(requiredFiles);
 
     // Add primary files
     for (const file of INCLUDE_FILES) {
       const filePath = path.join(PROJECT_ROOT, file);
       if (await fs.pathExists(filePath)) {
-        filesToArchive.push(file);
+        filesToArchive.add(file);
       }
     }
 
@@ -149,7 +159,7 @@ async function createSourcesArchive() {
     for (const dir of INCLUDE_DIRECTORIES) {
       const dirPath = path.join(PROJECT_ROOT, dir);
       if (await fs.pathExists(dirPath)) {
-        filesToArchive.push(dir);
+        filesToArchive.add(dir);
       }
     }
 
@@ -169,20 +179,27 @@ async function createSourcesArchive() {
           file.endsWith('.md')
         ) {
           if (!shouldExclude(filePath, file)) {
-            filesToArchive.push(file);
+            filesToArchive.add(file);
           }
         }
       }
     }
 
-    // Add BUILD_INSTRUCTIONS.md
-    filesToArchive.push('BUILD_INSTRUCTIONS.md');
-
     // Create the zip archive
-    const filesList = filesToArchive.join(' ');
-    execSync(`cd "${PROJECT_ROOT}" && zip -r "${archiveName}" ${filesList}`, {
+    execFileSync('zip', ['-r', archiveName, ...filesToArchive], {
+      cwd: PROJECT_ROOT,
       stdio: 'inherit',
     });
+
+    // Reject incomplete source archives before releasing or uploading them.
+    const archiveEntries = new Set(
+      execFileSync('unzip', ['-Z1', archivePath], { encoding: 'utf8' }).trim().split(/\r?\n/),
+    );
+    for (const file of [...requiredFiles, 'BUILD_INSTRUCTIONS.md']) {
+      if (!archiveEntries.has(file)) {
+        throw new Error(`Missing required archive entry: ${file}`);
+      }
+    }
 
     console.log(`✓ Archive created: ${archiveName}`);
     console.log(`📍 Path: ${archivePath}`);
@@ -200,9 +217,10 @@ async function createSourcesArchive() {
 async function validateSources() {
   console.log('🔍 Checking project files...');
 
-  const requiredFiles = ['package.json', 'src', 'scripts', 'manifest.firefox.json'];
+  const packageJson = await fs.readJson(path.join(PROJECT_ROOT, 'package.json'));
+  const requiredFiles = [...REQUIRED_FILES, ...Object.values(packageJson.pnpm?.patchedDependencies ?? {})];
 
-  for (const file of requiredFiles) {
+  for (const file of [...requiredFiles, ...INCLUDE_DIRECTORIES]) {
     const filePath = path.join(PROJECT_ROOT, file);
     if (!(await fs.pathExists(filePath))) {
       console.error(`❌ Missing required file: ${file}`);
@@ -211,19 +229,20 @@ async function validateSources() {
   }
 
   console.log('✓ All required files are present');
+  return requiredFiles;
 }
 
 async function main() {
   try {
     console.log('🚀 Starting source archive build for Firefox Store...\n');
 
+    const requiredFiles = await validateSources();
+    console.log('');
+
     await createBuildInstructions();
     console.log('');
 
-    await validateSources();
-    console.log('');
-
-    await createSourcesArchive();
+    await createSourcesArchive(requiredFiles);
     console.log('');
 
     // Remove BUILD_INSTRUCTIONS.md after creating the archive
@@ -237,5 +256,4 @@ async function main() {
   }
 }
 
-main();
 main();
