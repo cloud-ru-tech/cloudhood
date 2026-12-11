@@ -47,7 +47,14 @@ export function Header() {
 
           <PauseAllRequestHeaders />
 
-          <S.StyledDroplist open={isOpen} onOpenChange={setIsOpen} placement='bottom-end' size='m' items={actions}>
+          <S.StyledDroplist
+            data-test-id='profile-actions-menu'
+            open={isOpen}
+            onOpenChange={setIsOpen}
+            placement='bottom-end'
+            size='m'
+            items={actions}
+          >
             <Button
               view='function'
               appearance='neutral'

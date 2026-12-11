@@ -77,6 +77,7 @@ export function ImportModal() {
       data-test-id='import-profile-modal'
       slotAfterTitle={
         <QuestionTooltip
+          data-test-id='import-profile-help-tooltip'
           tip={
             <>
               {TOOLTIP_TITLE}
@@ -87,7 +88,11 @@ export function ImportModal() {
         />
       }
       content={
-        <S.DropZone onFilesUpload={handleProfileLoaded} content='Drop files to upload'>
+        <S.DropZone
+          data-test-id='import-profile-dropzone'
+          onFilesUpload={handleProfileLoaded}
+          content='Drop files to upload'
+        >
           <FieldTextArea
             size='l'
             ref={textFieldRef}
@@ -102,8 +107,9 @@ export function ImportModal() {
           <input ref={loadFileRef} type='file' hidden onChange={handleFileInputChange} />
         </S.DropZone>
       }
-      approveButton={{ label: 'Import', onClick: handleProfileImported }}
+      approveButton={{ 'data-test-id': 'import-profile-button', label: 'Import', onClick: handleProfileImported }}
       additionalButton={{
+        'data-test-id': 'import-profile-load-file-button',
         label: 'Load file',
         icon: <UploadSVG />,
         iconPosition: 'after',

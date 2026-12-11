@@ -52,20 +52,24 @@ export function ExportModal() {
 
   return (
     <Modal
+      data-test-id='export-profile-modal'
       open
       onClose={handleExportModalClosed}
       title='Export profile'
       approveButton={{
+        'data-test-id': 'copy-profile-json-button',
         onClick: copyToClipboard,
         label: 'Copy',
       }}
       cancelButton={{
+        'data-test-id': 'download-profile-json-button',
         onClick: downloadHandler,
         label: 'Download JSON',
       }}
       content={
         <S.Wrapper>
           <FieldSelect
+            data-test-id='export-profiles-select'
             label='Profiles'
             selection='multiple'
             value={selectedExportProfileValue}

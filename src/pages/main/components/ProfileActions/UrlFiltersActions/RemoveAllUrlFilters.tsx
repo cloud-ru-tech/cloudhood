@@ -39,6 +39,7 @@ export function RemoveAllUrlFilters() {
         data-test-id='remove-all-url-filters-button'
       />
       <Modal
+        data-test-id='remove-all-url-filters-modal'
         open={isOpen}
         onClose={handleClose}
         title='Remove all URL filters'
@@ -47,8 +48,13 @@ export function RemoveAllUrlFilters() {
             All request URL filters will be removed from the list. Do you really want to remove filters?
           </Typography>
         }
-        approveButton={{ onClick: handleRemove, label: 'Delete', appearance: 'critical' }}
-        cancelButton={{ onClick: handleClose, label: 'Cancel' }}
+        approveButton={{
+          'data-test-id': 'confirm-remove-all-url-filters-button',
+          onClick: handleRemove,
+          label: 'Delete',
+          appearance: 'critical',
+        }}
+        cancelButton={{ 'data-test-id': 'cancel-remove-all-url-filters-button', onClick: handleClose, label: 'Cancel' }}
       />
     </>
   );

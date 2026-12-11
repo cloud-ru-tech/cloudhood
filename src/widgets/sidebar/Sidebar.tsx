@@ -64,6 +64,7 @@ export function Sidebar() {
 
         <S.IconButtonBottomWrapper>
           <Droplist
+            data-test-id='sidebar-theme-menu'
             placement='right-end'
             selection={{
               mode: 'single',
@@ -71,9 +72,24 @@ export function Sidebar() {
               onChange: (value: ItemId) => toggleTheme(value as ThemeMode),
             }}
             items={[
-              { id: ThemeMode.Light, content: { label: 'Light' }, beforeContent: <DaySVG /> },
-              { id: ThemeMode.Dark, content: { label: 'Dark' }, beforeContent: <NightSVG /> },
-              { id: ThemeMode.System, content: { label: 'System' }, beforeContent: <LaptopPhoneSVG /> },
+              {
+                id: ThemeMode.Light,
+                'data-test-id': 'sidebar-theme-light',
+                content: { 'data-test-id': 'sidebar-theme-light-label', label: 'Light' },
+                beforeContent: <DaySVG />,
+              },
+              {
+                id: ThemeMode.Dark,
+                'data-test-id': 'sidebar-theme-dark',
+                content: { 'data-test-id': 'sidebar-theme-dark-label', label: 'Dark' },
+                beforeContent: <NightSVG />,
+              },
+              {
+                id: ThemeMode.System,
+                'data-test-id': 'sidebar-theme-system',
+                content: { 'data-test-id': 'sidebar-theme-system-label', label: 'System' },
+                beforeContent: <LaptopPhoneSVG />,
+              },
             ]}
           >
             <Button
@@ -85,7 +101,7 @@ export function Sidebar() {
             />
           </Droplist>
 
-          <Tooltip tip='Settings' placement='right'>
+          <Tooltip data-test-id='settings-tooltip' tip='Settings' placement='right'>
             <Button
               view='function'
               appearance='neutral'

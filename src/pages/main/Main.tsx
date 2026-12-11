@@ -29,12 +29,12 @@ export function MainPage() {
 
       <S.ColorLine color={colorMap?.background} />
 
-      <Divider orientation='vertical' />
+      <Divider data-test-id='sidebar-divider' orientation='vertical' />
 
       <S.Content>
         <Header />
 
-        <Divider orientation='horizontal' />
+        <Divider data-test-id='header-divider' orientation='horizontal' />
 
         {hasDnrMismatch && (
           <S.DnrWarningBanner data-test-id='dnr-warning-banner'>

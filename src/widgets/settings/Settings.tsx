@@ -15,9 +15,24 @@ import packageJson from '../../../package.json';
 import * as S from './styled';
 
 const THEME_OPTIONS = [
-  { id: ThemeMode.Light, content: { label: 'Light' }, beforeContent: <DaySVG /> },
-  { id: ThemeMode.Dark, content: { label: 'Dark' }, beforeContent: <NightSVG /> },
-  { id: ThemeMode.System, content: { label: 'System' }, beforeContent: <LaptopPhoneSVG /> },
+  {
+    id: ThemeMode.Light,
+    'data-test-id': 'settings-theme-light',
+    content: { 'data-test-id': 'settings-theme-light-label', label: 'Light' },
+    beforeContent: <DaySVG />,
+  },
+  {
+    id: ThemeMode.Dark,
+    'data-test-id': 'settings-theme-dark',
+    content: { 'data-test-id': 'settings-theme-dark-label', label: 'Dark' },
+    beforeContent: <NightSVG />,
+  },
+  {
+    id: ThemeMode.System,
+    'data-test-id': 'settings-theme-system',
+    content: { 'data-test-id': 'settings-theme-system-label', label: 'System' },
+    beforeContent: <LaptopPhoneSVG />,
+  },
 ];
 
 export function Settings() {
@@ -44,7 +59,7 @@ export function Settings() {
         </Typography>
       </S.Header>
 
-      <Divider orientation='horizontal' />
+      <Divider data-test-id='settings-divider' orientation='horizontal' />
 
       <S.Content data-test-id='settings-page'>
         <S.Section>
