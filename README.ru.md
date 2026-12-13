@@ -82,14 +82,30 @@ Watcher пересобирает popup при изменении его исхо
 
 #### Safari на macOS
 
+**Установка приложения для команды**
+
+1. Откройте `Cloudhood-<версия>.dmg`, перетащите Cloudhood в «Программы» и запустите приложение. Оно содержит расширение для Apple Silicon и Intel. Оставьте приложение в «Программах».
+2. Откройте Safari Technology Preview → Settings → Extensions и включите Cloudhood. Для сборки `-test.dmg` сначала прочитайте ограничения ниже.
+3. Разрешите доступ к нужным сайтам, включая домены API. Задайте URL-фильтр до добавления рабочих заголовков. Без фильтра они действуют на всех разрешённых сайтах.
+
+Файл `-test.dmg` предназначен для разработки. У него локальная подпись ad hoc. macOS или политика компании может запретить запуск на другом Mac. Для тестирования Safari требует включить функции разработчика в Advanced и выбирать Developer → Allow unsigned extensions после каждого запуска браузера. Для обычной установки используйте сборку с Developer ID и нотариальным заверением Apple.
+
+При переходе с временной версии экспортируйте профили в JSON, отключите временную копию, включите расширение из приложения и импортируйте профили. Две копии используют отдельные хранилища. Файлы профилей могут содержать секреты.
+
 Для кастомных заголовков вроде `cp-front-header` используйте [Safari Technology Preview](https://developer.apple.com/safari/download/) версии [257 или новее](https://webkit.org/blog/18652/release-notes-for-safari-technology-preview-257/). В Safari 27.2 WebKit отклоняет такие имена. Cloudhood покажет их в предупреждении и применит остальные поддерживаемые правила.
+
+**Временная установка без приложения**
 
 1. Выполните `pnpm build:safari` и `pnpm check:safari-build` или скачайте Safari ZIP из GitHub Releases.
 2. В дополнительных настройках браузера включите функции для веб-разработчиков. На вкладке Developer выберите **Add Temporary Extension…** и укажите папку `build/safari` или ZIP.
 3. Включите Cloudhood и разрешите доступ к нужным сайтам. Если страница обращается к API на другом домене, разрешите доступ и к нему.
 4. В профиле сначала задайте URL-фильтр, затем добавьте тестовый заголовок. Проверьте запрос в Network и повторите его на паузе. Без активных фильтров заголовки действуют на всех разрешённых сайтах.
 
-Safari удаляет [временное расширение](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) через 24 часа или при выходе из браузера. Экспортируйте профиль перед выходом. Для [сборки приложения с подписью](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari) выполните `xcrun safari-web-extension-packager build/safari --macos-only --project-location build/safari-xcode` и настройте Signing в созданном проекте Xcode.
+Safari удаляет [временное расширение](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) через 24 часа или при выходе из браузера. Экспортируйте профиль перед выходом.
+
+**Сборка приложения**
+
+На Mac с Xcode выполните `pnpm build:safari-app`. Команда создаёт `build/Cloudhood.app` и образ DMG. Для проверки выполните `pnpm test:safari-app` на macOS 15.4 или новее с Safari Technology Preview в каталоге «Программы». Тест использует отдельное хранилище WebKit. Инструкция для [подписи и выпуска](safari/README.md).
 
 ## 🧪 Тестирование
 

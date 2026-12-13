@@ -82,7 +82,13 @@ The watcher rebuilds the popup when its source files change. Automatic reload is
 
 #### Safari on macOS
 
+**Mac app** — Open the DMG, drag Cloudhood into Applications and launch it. Enable Cloudhood in Safari Technology Preview → Settings → Extensions. Grant access to the relevant sites and API domains. Export your profiles before disabling any temporary installation and import them in the app extension. Only enable one copy at a time.
+
+Build the universal app and disk image with `pnpm build:safari-app` on macOS with Xcode. Run `pnpm test:safari-app` with Safari Technology Preview installed in Applications on macOS 15.4 or newer. Local `-test.dmg` builds use ad hoc signing. macOS can block them on another Mac, and Safari requires Developer → Allow unsigned extensions on each browser launch. See [signing and distribution](safari/README.md) for team builds.
+
 For custom headers such as `cp-front-header`, use [Safari Technology Preview](https://developer.apple.com/safari/download/) [257 or later](https://webkit.org/blog/18652/release-notes-for-safari-technology-preview-257/). Safari 27.2 rejects these names. Cloudhood lists rejected headers in the popup and applies the remaining supported rules.
+
+**Temporary installation without the Mac app**
 
 1. Run `pnpm build:safari` and `pnpm check:safari-build`, or download the Safari ZIP from GitHub Releases.
 2. In Safari Settings → Advanced, enable features for web developers. Under Developer, choose **Add Temporary Extension…** and select `build/safari` or the ZIP.
