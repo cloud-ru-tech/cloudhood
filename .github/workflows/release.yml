@@ -14,7 +14,7 @@ jobs:
       contains(fromJson('["Egorzaa", "JustPilz", "Kirrrusha", "AndreyTheWeb"]'), github.actor)
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     outputs:
       tag: ${{ steps.release.outputs.tag }}
       version: ${{ steps.release.outputs.version }}
@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-          ssh-key: ${{ secrets.PAT }}
+          persist-credentials: false
 
       - name: Prepare release version and notes
         id: release
@@ -77,19 +77,6 @@ jobs:
       - name: Rename Firefox sources archive
         run: mv cloudhood-firefox-sources.zip cloudhood-firefox-sources-${{ steps.release.outputs.tag }}.zip
 
-      - name: Commit release version and create tag
-        env:
-          TAG: ${{ steps.release.outputs.tag }}
-          VERSION: ${{ steps.release.outputs.version }}
-        run: |
-          git config --local user.name github-actions
-          git config --local user.email github-actions@github.com
-          git add package.json manifest.chromium.json manifest.firefox.json manifest.safari.json
-          git commit -m "ci: bump version to $VERSION [skip ci]"
-          git push
-          git tag "$TAG"
-          git push origin "$TAG"
-
       - name: Upload release artifacts
         uses: actions/upload-artifact@v7.0.2
         with:
@@ -100,9 +87,61 @@ jobs:
             cloudhood-safari-${{ steps.release.outputs.tag }}.zip
             cloudhood-firefox-sources-${{ steps.release.outputs.tag }}.zip
             release-notes.md
+            package.json
+            manifest.chromium.json
+            manifest.firefox.json
+            manifest.safari.json
+
+  release-tag:
+    needs: build
+    outputs:
+      sha: ${{ steps.tag.outputs.sha }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          ssh-key: ${{ secrets.PAT }}
+
+      - name: Download release artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: cloudhood-${{ needs.build.outputs.tag }}
+
+      - name: Commit release version and create tag
+        id: tag
+        env:
+          TAG: ${{ needs.build.outputs.tag }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          test "v$VERSION" = "$TAG"
+          test "$(node -p "require('./package.json').version")" = "$VERSION"
+          git config --local user.name github-actions
+          git config --local user.email github-actions@github.com
+          git add package.json manifest.chromium.json manifest.firefox.json manifest.safari.json
+          # A previous attempt may have pushed both refs before the runner disconnected.
+          remote_tag=$(git ls-remote --refs origin "refs/tags/$TAG")
+          if [[ -n "$remote_tag" ]]; then
+            git fetch --no-tags --depth=2 origin "refs/tags/$TAG"
+            if [[ "$(git show -s --format=%P FETCH_HEAD)" != "$(git rev-parse HEAD)" ||
+                  "$(git rev-parse 'FETCH_HEAD^{tree}')" != "$(git write-tree)" ]]; then
+              echo "::error::Existing $TAG does not match the release commit for this run."
+              exit 1
+            fi
+            echo "sha=$(git rev-parse 'FETCH_HEAD^{commit}')" >> "$GITHUB_OUTPUT"
+            echo "Reusing verified release tag $TAG"
+            exit 0
+          fi
+          git commit -m "ci: bump version to $VERSION [skip ci]"
+          git tag "$TAG"
+          git push --atomic origin HEAD:main "refs/tags/$TAG"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   github-release:
-    needs: build
+    needs: [build, release-tag]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -112,17 +151,48 @@ jobs:
         with:
           name: cloudhood-${{ needs.build.outputs.tag }}
 
+      - name: Verify the remote tag before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+          EXPECTED_SHA: ${{ needs.release-tag.outputs.sha }}
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          test "v$VERSION" = "$TAG"
+          cat >> release-notes.md <<EOF
+
+          The macOS DMG is built separately and may appear later. It is an ad hoc test build.
+          [Installation guide]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$TAG/safari/README.md)
+          EOF
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          actual=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)
+          if [[ "$actual" != "$EXPECTED_SHA" ]]; then
+            echo "::error::Release tag $TAG no longer points to the verified commit."
+            exit 1
+          fi
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.build.outputs.tag }}
           name: Release ${{ needs.build.outputs.tag }}
           body_path: release-notes.md
+          fail_on_unmatched_files: true
           files: |
             cloudhood-chrome-${{ needs.build.outputs.tag }}.zip
             cloudhood-firefox-${{ needs.build.outputs.tag }}.zip
             cloudhood-safari-${{ needs.build.outputs.tag }}.zip
             cloudhood-firefox-sources-${{ needs.build.outputs.tag }}.zip
+
+  safari-dmg:
+    needs: [build, release-tag, github-release]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release-safari-dmg.yml
+    with:
+      tag: ${{ needs.build.outputs.tag }}
+      expected-sha: ${{ needs.release-tag.outputs.sha }}
 
   publish-chrome:
     needs: [build, github-release]

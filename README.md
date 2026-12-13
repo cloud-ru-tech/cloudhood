@@ -84,7 +84,7 @@ The watcher rebuilds the popup when its source files change. Automatic reload is
 
 **Mac app** — Open the DMG, drag Cloudhood into Applications and launch it. Enable Cloudhood in Safari Technology Preview → Settings → Extensions. Grant access to the relevant sites and API domains. Export your profiles before disabling any temporary installation and import them in the app extension. Only enable one copy at a time.
 
-Build the universal app and disk image with `pnpm build:safari-app` on macOS with Xcode. Run `pnpm test:safari-app` with Safari Technology Preview installed in Applications on macOS 15.4 or newer. Local `-test.dmg` builds use ad hoc signing. macOS can block them on another Mac, and Safari requires Developer → Allow unsigned extensions on each browser launch. See [signing and distribution](safari/README.md) for team builds.
+Build the universal app and disk image with `pnpm build:safari-app` on macOS with Xcode. Run `pnpm test:safari-app` with Safari Technology Preview installed in Applications on macOS 15.4 or newer. Local `-test.dmg` builds and the DMGs from PRs and GitHub Releases use ad hoc signing. macOS can block them on another Mac, and Safari requires Developer → Allow unsigned extensions on each browser launch. See [signing and distribution](safari/README.md) for team builds.
 
 For custom headers such as `cp-front-header`, use [Safari Technology Preview](https://developer.apple.com/safari/download/) [257 or later](https://webkit.org/blog/18652/release-notes-for-safari-technology-preview-257/). Safari 27.2 rejects these names. Cloudhood lists rejected headers in the popup and applies the remaining supported rules.
 
@@ -226,8 +226,9 @@ Run the `Release` workflow from the `main` branch to publish a synchronized rele
 3. Builds extensions for Chrome, Firefox and Safari
 4. Creates ZIP archives for all three browsers
 5. Creates source code archive for Firefox Add-ons submission
-6. Publishes to Chrome Web Store and Firefox Add-ons (with source code)
-7. Creates a GitHub Release with all archives and a commit list
+6. Creates a GitHub Release with the ZIP archives and a commit list
+7. Publishes to Chrome Web Store and Firefox Add-ons (with source code)
+8. In parallel with the store uploads, packages the published Safari ZIP as a macOS app and attaches the verified DMG to the release. A DMG failure does not block the stores
 
 See [Release setup](RELEASE_SETUP.md) for details on configuring the release automation.
 

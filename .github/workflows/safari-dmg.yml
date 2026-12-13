@@ -1,0 +1,86 @@
+name: Safari DMG
+
+on:
+  workflow_call:
+    inputs:
+      release-sha:
+        description: Verified commit of a published release
+        type: string
+      release-zip-digest:
+        description: SHA-256 digest of the published Safari ZIP
+        type: string
+      build-artifact:
+        description: Workflow artifact with the PR Safari ZIP
+        type: string
+      build-id:
+        description: Short commit SHA for PRs or version tag for releases
+        required: true
+        type: string
+      dmg-artifact:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ inputs.release-sha || github.sha }}
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+
+      - name: Download Safari build artifact
+        if: inputs.release-sha == ''
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.build-artifact }}
+
+      - name: Download the published Safari ZIP
+        if: inputs.release-sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_ID: ${{ inputs.build-id }}
+          EXPECTED_DIGEST: ${{ inputs.release-zip-digest }}
+        run: |
+          set -euo pipefail
+          zip="cloudhood-safari-$BUILD_ID.zip"
+          gh release download "$BUILD_ID" --repo "$GITHUB_REPOSITORY" --pattern "$zip"
+          test "sha256:$(shasum -a 256 "$zip" | cut -d' ' -f1)" = "$EXPECTED_DIGEST"
+          test "v$(node -p "require('./package.json').version")" = "$BUILD_ID"
+
+      - name: Extract Safari extension
+        env:
+          BUILD_ID: ${{ inputs.build-id }}
+        run: |
+          mkdir -p build/safari
+          unzip -q "cloudhood-safari-$BUILD_ID.zip" -d build/safari
+          node scripts/check-extension-builds.mjs safari
+
+      - name: Build Safari app from the packaged extension
+        run: node scripts/build-safari-app.mjs
+
+      - name: Check Safari DMG
+        env:
+          BUILD_ID: ${{ inputs.build-id }}
+        run: |
+          bash scripts/check-safari-dmg.sh
+          mv build/Cloudhood-*-test.dmg "Cloudhood-$BUILD_ID.dmg"
+
+      - name: Upload Safari DMG artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ inputs.dmg-artifact }}
+          path: Cloudhood-${{ inputs.build-id }}.dmg
+          if-no-files-found: error
+          # Match release archives (repository default) and keep PR builds for two weeks.
+          retention-days: ${{ inputs.release-sha && '0' || '14' }}

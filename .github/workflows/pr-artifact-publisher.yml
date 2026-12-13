@@ -6,30 +6,91 @@ on:
     types: [completed]
 
 permissions:
-  contents: write
-  actions: read
-  issues: write
-  pull-requests: write
+  contents: read
 
 jobs:
-  publish:
+  check-source:
     if: >
       github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'pull_request'
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/pr.yml' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.pull_requests[0].number != null
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      can_publish: ${{ steps.check.outputs.can_publish }}
     steps:
+      - &check-write-access
+        name: Check PR author and workflow actor
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ACTOR: ${{ github.event.workflow_run.actor.login }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]
+          author=$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq .user.login)
+          for login in "$RUN_ACTOR" "$author"; do
+            encoded=$(jq -rn --arg login "$login" '$login | @uri')
+            permission=$(gh api "repos/$REPOSITORY/collaborators/$encoded/permission" --jq .permission)
+            case "$permission" in
+              admin|write) ;;
+              read|none|triage)
+                echo "Skipping artifact publication because the author or actor lacks write access."
+                echo "can_publish=false" >> "$GITHUB_OUTPUT"
+                exit 0
+                ;;
+              *) echo "::error::Unexpected repository permission"; exit 1 ;;
+            esac
+          done
+          echo "can_publish=true" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: check-source
+    if: needs.check-source.outputs.can_publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Download original build revisions
+        uses: actions/download-artifact@v8
+        with:
+          name: cloudhood-build-info-${{ github.event.workflow_run.head_sha }}
+          path: downloaded/revisions
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Prepare metadata
         id: metadata
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
           REPOSITORY: ${{ github.repository }}
         run: |
-          if [ -z "$PR_NUMBER" ]; then
-            echo "Unable to resolve pull request number from workflow_run payload." >&2
-            exit 1
-          fi
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          # The PR may have been rebased since the run. Use the original checkout,
+          # not the base currently associated with the PR in the workflow_run event.
+          info=downloaded/revisions/build-info.json
+          jq -e --arg head "$HEAD_SHA" '.headSha == $head' "$info" >/dev/null
+          BASE_SHA=$(jq -er .baseSha "$info")
+          BUILD_SHA=$(jq -er .buildSha "$info")
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$BUILD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          gh api "repos/$REPOSITORY/git/commits/$BUILD_SHA" | jq -e --arg base "$BASE_SHA" --arg head "$HEAD_SHA" \
+            '[.parents[].sha] == [$base, $head]' >/dev/null
+          gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" | jq -e --arg repo "$REPOSITORY" --arg head "$HEAD_SHA" --arg base "$BASE_SHA" \
+            '.state == "open" and .head.repo.full_name == $repo and .head.sha == $head and .base.sha == $base' >/dev/null
 
+          echo "base_sha=$BASE_SHA" >> "$GITHUB_OUTPUT"
+          echo "build_sha=$BUILD_SHA" >> "$GITHUB_OUTPUT"
           SHORT_SHA="$(echo "$HEAD_SHA" | cut -c1-7)"
 
           echo "head_sha=$HEAD_SHA" >> "$GITHUB_OUTPUT"
@@ -38,6 +99,8 @@ jobs:
           echo "repository=$REPOSITORY" >> "$GITHUB_OUTPUT"
           echo "chrome_artifact=cloudhood-chrome-$HEAD_SHA" >> "$GITHUB_OUTPUT"
           echo "firefox_artifact=cloudhood-firefox-$HEAD_SHA" >> "$GITHUB_OUTPUT"
+          echo "safari_artifact=cloudhood-safari-$HEAD_SHA" >> "$GITHUB_OUTPUT"
+          echo "safari_dmg_artifact=cloudhood-safari-dmg-$HEAD_SHA" >> "$GITHUB_OUTPUT"
           echo "firefox_sources_artifact=cloudhood-firefox-sources-$HEAD_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Download Chrome build artifact
@@ -53,6 +116,22 @@ jobs:
         with:
           name: ${{ steps.metadata.outputs.firefox_artifact }}
           path: downloaded/firefox
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download Safari build artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ steps.metadata.outputs.safari_artifact }}
+          path: downloaded/safari
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download Safari DMG artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ steps.metadata.outputs.safari_dmg_artifact }}
+          path: downloaded/safari-dmg
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -72,24 +151,29 @@ jobs:
 
           CHROME_ZIP="downloaded/chrome/cloudhood-chrome-$SHORT_SHA.zip"
           FIREFOX_ZIP="downloaded/firefox/cloudhood-firefox-$SHORT_SHA.zip"
+          SAFARI_ZIP="downloaded/safari/cloudhood-safari-$SHORT_SHA.zip"
+          SAFARI_DMG="downloaded/safari-dmg/Cloudhood-$SHORT_SHA.dmg"
           FIREFOX_SOURCES_ZIP="downloaded/firefox-sources/cloudhood-firefox-sources-$SHORT_SHA.zip"
 
-          for artifact in "$CHROME_ZIP" "$FIREFOX_ZIP" "$FIREFOX_SOURCES_ZIP"; do
+          for artifact in "$CHROME_ZIP" "$FIREFOX_ZIP" "$SAFARI_ZIP" "$SAFARI_DMG" "$FIREFOX_SOURCES_ZIP"; do
             test -f "$artifact"
             test -s "$artifact"
             test "$(stat -c '%s' "$artifact")" -le 104857600
           done
 
-          unzip -l "$CHROME_ZIP" | grep -q 'manifest.json'
-          unzip -l "$CHROME_ZIP" | grep -q 'background.bundle.js'
-          unzip -l "$FIREFOX_ZIP" | grep -q 'manifest.json'
-          unzip -l "$FIREFOX_ZIP" | grep -q 'background.bundle.js'
-          unzip -t "$CHROME_ZIP"
-          unzip -t "$FIREFOX_ZIP"
+          # A UDZO disk image has a 512-byte trailer starting with the UDIF signature.
+          test "$(tail -c 512 "$SAFARI_DMG" | head -c 4)" = koly
+          for archive in "$CHROME_ZIP" "$FIREFOX_ZIP" "$SAFARI_ZIP"; do
+            unzip -Z1 "$archive" | grep -Fx 'manifest.json'
+            unzip -Z1 "$archive" | grep -Fx 'background.bundle.js'
+            unzip -t "$archive"
+          done
           unzip -t "$FIREFOX_SOURCES_ZIP"
 
       - name: Prepare tester artifact bundle
         env:
+          BASE_SHA: ${{ steps.metadata.outputs.base_sha }}
+          BUILD_SHA: ${{ steps.metadata.outputs.build_sha }}
           HEAD_SHA: ${{ steps.metadata.outputs.head_sha }}
           SHORT_SHA: ${{ steps.metadata.outputs.short_sha }}
           PR_NUMBER: ${{ steps.metadata.outputs.pr_number }}
@@ -102,14 +186,18 @@ jobs:
 
           cp "downloaded/chrome/cloudhood-chrome-$SHORT_SHA.zip" "publish/pull-requests/$PR_NUMBER/chrome.zip"
           cp "downloaded/firefox/cloudhood-firefox-$SHORT_SHA.zip" "publish/pull-requests/$PR_NUMBER/firefox.zip"
+          cp "downloaded/safari/cloudhood-safari-$SHORT_SHA.zip" "publish/pull-requests/$PR_NUMBER/safari.zip"
+          cp "downloaded/safari-dmg/Cloudhood-$SHORT_SHA.dmg" "publish/pull-requests/$PR_NUMBER/Cloudhood.dmg"
           cp "downloaded/firefox-sources/cloudhood-firefox-sources-$SHORT_SHA.zip" "publish/pull-requests/$PR_NUMBER/firefox-sources.zip"
 
           cd "publish/pull-requests/$PR_NUMBER"
-          sha256sum chrome.zip firefox.zip firefox-sources.zip > SHA256SUMS
+          sha256sum chrome.zip firefox.zip safari.zip Cloudhood.dmg firefox-sources.zip > SHA256SUMS
           cat > metadata.json <<EOF
           {
             "pullRequest": $PR_NUMBER,
             "commitSha": "$HEAD_SHA",
+            "baseSha": "$BASE_SHA",
+            "buildSha": "$BUILD_SHA",
             "shortSha": "$SHORT_SHA",
             "repository": "$REPOSITORY",
             "workflowRunId": $RUN_ID,
@@ -117,14 +205,23 @@ jobs:
           }
           EOF
 
+      # A retry of just the failed publish job reuses the old check-source outputs.
+      # Check again before any writes, including when a contributor lost access mid-build.
+      - *check-write-access
+
       - name: Checkout artifacts branch
+        if: steps.check.outputs.can_publish == 'true'
         uses: actions/checkout@v7.0.1
         with:
           ref: artifacts
           path: artifacts-branch
 
       - name: Publish tester artifacts
+        if: steps.check.outputs.can_publish == 'true'
         env:
+          BASE_SHA: ${{ steps.metadata.outputs.base_sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
           PR_NUMBER: ${{ steps.metadata.outputs.pr_number }}
           HEAD_SHA: ${{ steps.metadata.outputs.head_sha }}
         run: |
@@ -146,9 +243,13 @@ jobs:
           fi
 
           git commit -m "ci: publish PR #$PR_NUMBER artifacts for $HEAD_SHA"
+          # A newer PR build may have finished while artifacts were being downloaded.
+          gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" | jq -e --arg repo "$REPOSITORY" --arg head "$HEAD_SHA" --arg base "$BASE_SHA" \
+            '.state == "open" and .head.repo.full_name == $repo and .head.sha == $head and .base.sha == $base' >/dev/null
           git push origin artifacts
 
       - name: Comment tester artifact links
+        if: steps.check.outputs.can_publish == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ steps.metadata.outputs.pr_number }}
@@ -168,6 +269,8 @@ jobs:
 
           - [Chrome ZIP]($ARTIFACT_BASE_URL/chrome.zip)
           - [Firefox ZIP]($ARTIFACT_BASE_URL/firefox.zip)
+          - [Safari ZIP]($ARTIFACT_BASE_URL/safari.zip)
+          - [Safari DMG for testing (ad hoc)]($ARTIFACT_BASE_URL/Cloudhood.dmg)
           - [Firefox sources ZIP]($ARTIFACT_BASE_URL/firefox-sources.zip)
           - [SHA256SUMS]($ARTIFACT_BASE_URL/SHA256SUMS)
           - [metadata.json]($ARTIFACT_BASE_URL/metadata.json)
