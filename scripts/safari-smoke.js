@@ -39,6 +39,7 @@ async function smoke() {
     await click('sidebar-theme-dark');
     await check('dark mode', async () => (await browser.storage.local.get('themeMode')).themeMode === 'dark');
     await click('profile-actions-menu-button');
+    await browser.cookies.set({ ...cookie, value: 'original' });
     await click('profile-action-import');
     await check('import dialog', () => document.querySelector('textarea'));
     fill(
@@ -67,11 +68,20 @@ async function smoke() {
     );
     await check('filtered cookie', async () => (await browser.cookies.get(cookie))?.value === 'demo');
     await click('pause-button');
-    await check('pause', async () => !(await rules()).length && !(await browser.cookies.get(cookie)));
+    await check(
+      'pause',
+      async () => !(await rules()).length && (await browser.cookies.get(cookie))?.value === 'original',
+    );
     await click('pause-button');
-    await check('resume', async () => (await rules()).length === 1 && (await browser.cookies.get(cookie)));
+    await check(
+      'resume',
+      async () => (await rules()).length === 1 && (await browser.cookies.get(cookie))?.value === 'demo',
+    );
     profiles()[0].click();
-    await check('switch to empty profile', async () => !(await rules()).length && !(await browser.cookies.get(cookie)));
+    await check(
+      'switch to empty profile',
+      async () => !(await rules()).length && (await browser.cookies.get(cookie))?.value === 'original',
+    );
     profiles()[1].click();
     await check('restore selected rules', async () => (await rules()).length === 1);
     fill(input('header-value-input'), 'FF-1111');
@@ -103,7 +113,65 @@ async function smoke() {
       (await rules()).some(rule => rule.action.requestHeaders?.[0].operation === 'append'),
     );
     input('url-filter-checkbox').click();
-    await check('re-enable filter', async () => (await rules()).length === 1 && (await browser.cookies.get(cookie)));
+    await check(
+      're-enable filter',
+      async () => (await rules()).length === 1 && (await browser.cookies.get(cookie))?.value === 'demo',
+    );
+    const filter = input('url-filter-input');
+    fill(filter, '*://cloudhood.invalid/*');
+    await check(
+      'wildcard cookie',
+      async () => (await rules())[0]?.condition.regexFilter && (await browser.cookies.get(cookie))?.value === 'demo',
+    );
+    for (const paused of [true, false, true, false]) {
+      await click('pause-button');
+      await check(
+        paused ? 'wildcard pause' : 'wildcard resume',
+        async () =>
+          (await rules()).length === (paused ? 0 : 1) &&
+          (await browser.cookies.get(cookie))?.value === (paused ? 'original' : 'demo'),
+      );
+    }
+    await browser.cookies.set({ ...cookie, value: 'site-refresh' });
+    await click('pause-button');
+    await check(
+      'keep refreshed cookie',
+      async () => !(await rules()).length && (await browser.cookies.get(cookie))?.value === 'site-refresh',
+    );
+    await click('pause-button');
+    await check('restore after refresh', async () => (await rules()).length === 1);
+    fill(filter, 'https://cloudhood.invalid/тест/');
+    await check(
+      'Unicode filter',
+      async () =>
+        (await rules())[0]?.condition.urlFilter === 'https://cloudhood.invalid/' + encodeURIComponent('тест') + '/',
+    );
+    fill(filter, 'https://cloudhood.invalid/*');
+    await check(
+      'restore ASCII filter',
+      async () =>
+        (await rules())[0]?.condition.urlFilter === 'https://cloudhood.invalid/*' && !find('dnr-warning-banner'),
+    );
+    fill(filter, 'https://*.invalid/*');
+    await check(
+      'cookie failure visible',
+      async () => (await rules()).length === 1 && find('dnr-warning-banner')?.innerText.includes('cookies'),
+    );
+    await click('pause-button');
+    await check('partial failure pause', async () => !(await rules()).length && !find('dnr-warning-banner'));
+    await click('pause-button');
+    await check('partial failure resume', async () => (await rules()).length === 1 && find('dnr-warning-banner'));
+    await click('pause-button');
+    await check(
+      'second pause clears partial update',
+      async () => !(await rules()).length && !find('dnr-warning-banner'),
+    );
+    await click('pause-button');
+    fill(filter, 'https://cloudhood.invalid/*');
+    await check(
+      'recover cookie filter',
+      async () => !find('dnr-warning-banner') && (await browser.cookies.get(cookie))?.value === 'demo',
+    );
     await click('headers-tab');
     await click('profile-actions-menu-button');
     await click('profile-action-export');

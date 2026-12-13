@@ -1,6 +1,6 @@
 import type { RequestHeader } from '#entities/request-profile/types';
 
-import { convertToRegexFilter } from './createUrlCondition';
+import { convertToRegexFilter, normalizeUrlFilter } from './createUrlCondition';
 
 /**
  * Tests whether a URL matches a single URL filter string, using the same
@@ -8,8 +8,14 @@ import { convertToRegexFilter } from './createUrlCondition';
  * - Filters containing *:// are treated as regex patterns (via convertToRegexFilter)
  * - All other filters are treated as urlFilter substring/wildcard patterns
  */
-export function doesUrlMatchFilter(url: string, filter: string): boolean {
-  if (!url || !filter) return false;
+export function doesUrlMatchFilter(url: string, rawFilter: string): boolean {
+  if (!url || !rawFilter) return false;
+  let filter: string;
+  try {
+    filter = normalizeUrlFilter(rawFilter);
+  } catch {
+    return false;
+  }
 
   if (filter.includes('*://')) {
     try {

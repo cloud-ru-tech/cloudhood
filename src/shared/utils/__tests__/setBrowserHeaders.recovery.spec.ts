@@ -143,6 +143,19 @@ describe('setBrowserHeaders – DNR recovery', () => {
     expect(mockDnr.updateSessionRules).not.toHaveBeenCalled();
   });
 
+  it('does not clear working rules to recover from an invalid WebKit rule', async () => {
+    mockDnr.getDynamicRules.mockResolvedValue([makeStaleRule()]);
+    const error = new Error('Invalid call to declarativeNetRequest.updateDynamicRules(). Rule with id 1 is invalid.');
+    mockDnr.updateDynamicRules.mockRejectedValueOnce(error);
+    await expect(
+      setBrowserHeaders({
+        [BrowserStorageKey.Profiles]: [{ id: 'test', requestHeaders: [{ id: 1, name: 'X-Test', value: 'demo' }] }],
+      }),
+    ).rejects.toThrow(error);
+    expect(mockDnr.updateDynamicRules).toHaveBeenCalledTimes(1);
+    expect(mockDnr.updateSessionRules).not.toHaveBeenCalled();
+  });
+
   it('distinguishes protected headers from unrecognized custom names', async () => {
     mockDnr.getDynamicRules.mockResolvedValue([]);
     mockDnr.updateDynamicRules.mockRejectedValueOnce(new Error('The request header `Host` cannot be modified.'));

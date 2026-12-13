@@ -61,6 +61,14 @@ const scenarios = [
   scenario('settings', 'settings-page', async ({ openOptions }) => {
     await openOptions();
   }),
+  scenario('headers', 'combined-rule-errors', async ({ showRuleWarning }) => {
+    await showRuleWarning({ cookieFailure: true, headerFailure: true });
+  }),
+  scenario('headers', 'rejected-headers-overflow', async ({ showRuleWarning }) => {
+    await showRuleWarning({
+      rejectedHeaders: Array.from({ length: 32 }, (_, i) => `X-Example-Request-Header-${i + 1}`),
+    });
+  }),
   scenario('headers', 'empty-state', async ({ activateHeaders }) => {
     await activateHeaders();
   }),
@@ -296,6 +304,16 @@ function createBrowserHelpers(driver, popupUrl) {
   };
 
   return {
+    showRuleWarning: async health => {
+      await clickTab('Headers');
+      await driver.executeScript('document.activeElement?.blur()');
+      await driver.executeScript('return browser.storage.local.set({ dnrHealthV1: arguments[0] })', {
+        ok: false,
+        stuckRuleIds: [],
+        ...health,
+      });
+      await waitUntil(() => visible('[data-test-id="dnr-warning-banner"]'), 'rule warning banner');
+    },
     activateHeaders: async () => {
       await clickTab('Headers');
     },

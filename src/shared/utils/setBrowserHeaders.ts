@@ -409,6 +409,9 @@ export async function setBrowserHeaders(
             attempt--;
             continue;
           }
+          // Clearing rules cannot repair a rejected input. Preserve the last atomic state.
+          if (/invalid call to declarativeNetRequest|invalid rule|rule with id .* is invalid/i.test(String(err)))
+            throw err;
           lastError = err;
           logger.warn(`DNR updateDynamicRules failed (attempt ${attempt}/${MAX_RETRIES}):`, err);
           if (attempt < MAX_RETRIES) {

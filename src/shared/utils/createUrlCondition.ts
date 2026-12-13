@@ -1,3 +1,21 @@
+// DNR accepts ASCII only. Encode literal Unicode without escaping wildcards or existing %HH sequences.
+export function normalizeUrlFilter(raw: string): string {
+  let filter = raw;
+  if (!/[\u0080-\u{10ffff}]/u.test(filter)) return filter;
+  const parts = /^((?:https?:\/\/|\*:\/\/)?)([^/?#]+)(.*)$/i.exec(filter);
+  if (parts && /[\u0080-\u{10ffff}]/u.test(parts[2])) {
+    const [, prefix, host, rest] = parts;
+    if (host.includes('@')) throw new Error('Invalid URL filter host');
+    // Only a concrete scheme defines which port the browser omits from the request URL.
+    const scheme = prefix === '*://' ? '' : prefix;
+    const url = new URL((scheme || 'https://') + host);
+    const port = host.match(/:(\d+)$/)?.[1];
+    const authority = !scheme && port ? `${url.hostname}:${Number(port)}` : url.host;
+    filter = prefix + authority + rest;
+  }
+  return filter.replace(/[\u0080-\u{10ffff}]+/gu, text => encodeURIComponent(text));
+}
+
 /**
  * Creates a condition for a rule based on a URL filter
  *
@@ -128,9 +146,12 @@ export function createUrlCondition(filter: string): { urlFilter?: string; regexF
     throw new Error('Filter contains invalid control characters');
   }
 
+  const normalized = normalizeUrlFilter(filter);
+  if (normalized.length > 1000) throw new Error('Encoded filter length exceeds 1000 characters');
+
   // If the filter contains *://, it is a regular expression
-  if (filter.includes('*://')) {
-    const regexFilter = convertToRegexFilter(filter);
+  if (normalized.includes('*://')) {
+    const regexFilter = convertToRegexFilter(normalized);
 
     // Check regular expression validity
     if (isValidRE2Regex(regexFilter)) {
@@ -139,19 +160,19 @@ export function createUrlCondition(filter: string): { urlFilter?: string; regexF
 
     // If the regex is invalid, use urlFilter as a fallback
     console.warn(`Invalid regex pattern: ${regexFilter}, falling back to urlFilter`);
-    return { urlFilter: filter };
+    return { urlFilter: normalized };
   }
 
   // If the filter contains a protocol without *://, use urlFilter
-  if (filter.includes('://')) {
-    return { urlFilter: filter };
+  if (normalized.includes('://')) {
+    return { urlFilter: normalized };
   }
 
   // If the filter contains wildcards (but not *://), use urlFilter
-  if (filter.includes('*')) {
-    return { urlFilter: filter };
+  if (normalized.includes('*')) {
+    return { urlFilter: normalized };
   }
 
   // For all other cases (simple domains, keywords) apply strict match
-  return { urlFilter: filter };
+  return { urlFilter: normalized };
 }

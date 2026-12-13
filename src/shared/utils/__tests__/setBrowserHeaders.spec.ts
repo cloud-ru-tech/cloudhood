@@ -3,6 +3,26 @@ import { describe, expect, it } from 'vitest';
 import { createUrlCondition, validateUrlFilter } from '../createUrlCondition';
 
 describe('createUrlCondition', () => {
+  it('preserves port constraints on Unicode hosts without assuming HTTPS', () => {
+    expect(createUrlCondition('http://пример.рф:443/*')).toEqual({ urlFilter: 'http://xn--e1afmkfd.xn--p1ai:443/*' });
+    expect(createUrlCondition('*://пример.рф:443/*')).toEqual({ regexFilter: '.*://xn--e1afmkfd\\.xn--p1ai:443/.*' });
+  });
+
+  it.each(['https://пример.рф:443/*', 'http://пример.рф:80/*', 'http://пример.рф:08088/*'])(
+    'matches the browser URL for %s',
+    filter => {
+      expect(createUrlCondition(filter)).toEqual({ urlFilter: new URL(filter).href });
+    },
+  );
+
+  it('encodes Unicode domains and paths without double encoding escapes or wildcards', () => {
+    const encoded = encodeURIComponent('тест');
+    expect(createUrlCondition('https://пример.рф/тест/%20*')).toEqual({
+      urlFilter: `https://xn--e1afmkfd.xn--p1ai/${encoded}/%20*`,
+    });
+    expect(createUrlCondition('*://example.com/тест/*').regexFilter).toContain(`/${encoded}/.*`);
+  });
+
   describe('Simple domains (strict match)', () => {
     it('returns urlFilter for a simple domain', () => {
       const result = createUrlCondition('example.com');

@@ -42,9 +42,12 @@ export function MainPage() {
             <WarningSVG size={16} />
             <Typography as='span' variant='body' size='s'>
               {Boolean(dnrHealth.stuckRuleIds.length) && 'Some disabled rules may still be active. '}
-              {dnrHealth.rejectedHeaders?.length
-                ? `The browser blocked changes to ${dnrHealth.rejectedHeaders.join(', ')}.`
-                : 'Some header rules could not be updated. Try toggling them or restarting the browser.'}
+              {dnrHealth.cookieFailure &&
+                'Some cookies could not be applied or restored. Check site access and use a specific host. '}
+              {(dnrHealth.headerFailure || (!dnrHealth.cookieFailure && !dnrHealth.rejectedHeaders?.length)) &&
+                'Some header rules could not be updated. Check your URL filters and retry. '}
+              {Boolean(dnrHealth.rejectedHeaders?.length) &&
+                `The browser blocked changes to ${dnrHealth.rejectedHeaders?.join(', ')}.`}
               {process.env.BROWSER === 'safari' && dnrHealth.hasUnrecognizedHeaders && (
                 <> For custom headers, try Safari Technology Preview 257 or later.</>
               )}

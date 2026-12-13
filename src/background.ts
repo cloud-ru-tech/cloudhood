@@ -1,5 +1,6 @@
 import browser from 'webextension-polyfill';
 
+import type { DnrHealth } from '#entities/dnr-health/utils/load';
 import type { Profile, RequestHeader } from '#entities/request-profile/types';
 
 import { BrowserStorageKey, RuntimeMessageType } from './shared/constants';
@@ -286,7 +287,7 @@ async function refreshBadgeFromStorage(result: Record<string, unknown>, currentT
   const selectedProfileId = result[BrowserStorageKey.SelectedProfile];
   const selectedProfile =
     profiles.find(profile => profile.id === selectedProfileId) ?? (profiles.length > 0 ? profiles[0] : undefined);
-  const health = result[BrowserStorageKey.DnrHealth] as { rejectedHeaders?: string[]; ok?: boolean } | undefined;
+  const health = result[BrowserStorageKey.DnrHealth] as DnrHealth | undefined;
   const rejected = new Set(health?.rejectedHeaders);
   const activeHeaders = (selectedProfile?.requestHeaders ?? []).filter(
     ({ disabled, name, value }) => !disabled && !rejected.has(name) && validateHeader(name, value),
@@ -302,8 +303,10 @@ async function refreshBadgeFromStorage(result: Record<string, unknown>, currentT
     !currentTabUrl ||
     activeUrlFilters.some(filter => doesUrlMatchFilter(currentTabUrl, filter));
   const activeRulesCount =
-    countActiveHeadersForUrl(activeHeaders, activeUrlFilters, currentTabUrl) +
-    (urlMatchesCurrentTab && (activeUrlFilters.length || !rejected.has('cookie')) ? activeCookies.length : 0);
+    (health?.headerFailure ? 0 : countActiveHeadersForUrl(activeHeaders, activeUrlFilters, currentTabUrl)) +
+    (!health?.cookieFailure && urlMatchesCurrentTab && (activeUrlFilters.length || !rejected.has('cookie'))
+      ? activeCookies.length
+      : 0);
 
   await setIconBadge({ isPaused, activeRulesCount, hasDnrMismatch: health?.ok === false });
 }
@@ -395,7 +398,8 @@ async function applyHeadersFromStorageQueue(reason: string) {
           const prevMeta = { ...lastAppliedMeta };
           const currentTabUrl = await getCurrentTabUrl();
 
-          const [{ stuckRuleIds, rejectedHeaders = [], hasUnrecognizedHeaders }] = await Promise.all([
+          // A synchronous cookies API error must not release the queue while DNR is still writing.
+          const [headers, cookies] = await Promise.allSettled([
             setBrowserHeaders(result, {
               applyId,
               reason: lastRequestedReason,
@@ -404,16 +408,30 @@ async function applyHeadersFromStorageQueue(reason: string) {
             }),
             setBrowserCookies(result),
           ]);
-          await browser.storage.local.set({
-            [BrowserStorageKey.DnrHealth]: {
-              ok: stuckRuleIds.length === 0 && rejectedHeaders.length === 0,
-              stuckRuleIds,
-              rejectedHeaders,
-              hasUnrecognizedHeaders,
-              updatedAt: Date.now(),
-            },
-          });
+          const {
+            stuckRuleIds = [],
+            rejectedHeaders = [],
+            hasUnrecognizedHeaders = false,
+          } = headers.status === 'fulfilled' ? headers.value : {};
+          const cookieFailure = cookies.status === 'rejected' || cookies.value.failed;
+          const headerFailure = headers.status === 'rejected';
+          const health: DnrHealth = {
+            ok: !headerFailure && !cookieFailure && !stuckRuleIds.length && !rejectedHeaders.length,
+            cookieFailure,
+            headerFailure,
+            stuckRuleIds,
+            rejectedHeaders,
+            hasUnrecognizedHeaders,
+            updatedAt: Date.now(),
+          };
+          await browser.storage.local.set({ [BrowserStorageKey.DnrHealth]: health });
 
+          if (headerFailure || cookieFailure || stuckRuleIds.length) {
+            lastAppliedStorageFingerprint = null;
+            await refreshBadgeFromStorage({ ...result, [BrowserStorageKey.DnrHealth]: health }, currentTabUrl);
+            logger.error('Could not apply all rules', { applyId, cookieFailure, headerFailure, stuckRuleIds });
+            continue;
+          }
           lastAppliedStorageFingerprint = fp;
           lastAppliedMeta = meta;
 
@@ -425,6 +443,7 @@ async function applyHeadersFromStorageQueue(reason: string) {
           });
         }
       } catch (error) {
+        lastAppliedStorageFingerprint = null;
         logger.error('❌ Apply failed (state NOT updated, will retry on next change):', {
           applyId,
           error,
