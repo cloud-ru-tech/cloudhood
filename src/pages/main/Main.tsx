@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 
 import { Divider } from '@cloud-ru/ds-divider';
 import { WarningSVG } from '@cloud-ru/ds-icons/interface/system';
+import { Typography } from '@cloud-ru/ds-typography';
 
 import { $dnrHealth } from '#entities/dnr-health/model';
 import { $selectedProfileIndex } from '#entities/request-profile/model';
@@ -39,7 +40,15 @@ export function MainPage() {
         {hasDnrMismatch && (
           <S.DnrWarningBanner data-test-id='dnr-warning-banner'>
             <WarningSVG size={16} />
-            <span>Some headers couldn&apos;t be applied by Chrome. Try toggling them or restarting the browser.</span>
+            <Typography as='span' variant='body' size='s'>
+              {Boolean(dnrHealth.stuckRuleIds.length) && 'Some disabled rules may still be active. '}
+              {dnrHealth.rejectedHeaders?.length
+                ? `The browser blocked changes to ${dnrHealth.rejectedHeaders.join(', ')}.`
+                : 'Some header rules could not be updated. Try toggling them or restarting the browser.'}
+              {process.env.BROWSER === 'safari' && dnrHealth.hasUnrecognizedHeaders && (
+                <> For custom headers, try Safari Technology Preview 257 or later.</>
+              )}
+            </Typography>
           </S.DnrWarningBanner>
         )}
 

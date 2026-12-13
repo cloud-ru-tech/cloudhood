@@ -4,8 +4,8 @@ import process from 'node:process';
 
 const rootDir = resolve(process.cwd());
 const requestedBrowsers = process.argv.slice(2);
-const browsers = requestedBrowsers.length ? requestedBrowsers : ['chrome', 'firefox'];
-const knownBrowsers = new Set(['chrome', 'firefox']);
+const knownBrowsers = new Set(['chrome', 'firefox', 'safari']);
+const browsers = requestedBrowsers.length ? requestedBrowsers : [...knownBrowsers];
 const errors = [];
 
 function readManifest(browser) {
@@ -110,14 +110,36 @@ function checkFirefoxBuild() {
   }
 }
 
+function checkSafariBuild() {
+  const manifest = readManifest('safari');
+  checkCommonBuild('safari', manifest);
+  if (!manifest) return;
+
+  if (!manifest.description || manifest.browser_specific_settings) {
+    errors.push('Safari needs a description and a browser-neutral manifest.');
+  }
+  if (manifest.background?.persistent !== false || !manifest.background?.scripts?.includes('background.bundle.js')) {
+    errors.push('Safari needs a nonpersistent background script.');
+  }
+  if (manifest.action?.default_popup !== 'popup.html' || !existsSync(resolve(rootDir, 'build/safari/popup.html'))) {
+    errors.push('Missing Safari popup.');
+  }
+  if (!manifest.host_permissions?.includes('<all_urls>') ||
+      !['storage', 'declarativeNetRequestWithHostAccess', 'tabs', 'cookies'].every(key => manifest.permissions?.includes(key))) {
+    errors.push('Missing Safari extension permissions.');
+  }
+}
+
 for (const browser of browsers) {
   if (!knownBrowsers.has(browser)) {
-    errors.push(`Unknown browser "${browser}". Expected one of: chrome, firefox.`);
+    errors.push(`Unknown browser "${browser}". Expected one of: chrome, firefox, safari.`);
     continue;
   }
 
   if (browser === 'chrome') {
     checkChromeBuild();
+  } else if (browser === 'safari') {
+    checkSafariBuild();
   } else {
     checkFirefoxBuild();
   }

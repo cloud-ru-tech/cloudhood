@@ -7,6 +7,10 @@ export function parseDnrHealth(value: unknown): DnrHealth | null {
   return {
     ok: Boolean(raw.ok),
     stuckRuleIds: Array.isArray(raw.stuckRuleIds) ? (raw.stuckRuleIds as number[]) : [],
+    rejectedHeaders: Array.isArray(raw.rejectedHeaders)
+      ? raw.rejectedHeaders.filter((name): name is string => typeof name === 'string')
+      : undefined,
+    hasUnrecognizedHeaders: raw.hasUnrecognizedHeaders === true,
     updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : 0,
   };
 }

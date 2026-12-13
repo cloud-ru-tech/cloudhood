@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const manifestFiles = ['manifest.chromium.json', 'manifest.firefox.json'];
+const manifestFiles = ['manifest.chromium.json', 'manifest.firefox.json', 'manifest.safari.json'];
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 
 if (!/^\d+\.\d+\.\d+$/.test(version)) {

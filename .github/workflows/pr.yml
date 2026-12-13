@@ -214,6 +214,13 @@ jobs:
           cd build/firefox
           zip -r ../../cloudhood-firefox-${{ steps.set_build_metadata.outputs.short_sha }}.zip .
 
+      - name: Build and check Safari extension
+        run: |
+          pnpm build:safari
+          pnpm check:safari-build
+          BROWSER=safari pnpm test:unit src/shared/utils/__tests__/setBrowserHeaders.recovery.spec.ts
+        shell: bash
+
       - name: Build Firefox sources ZIP-file
         run: pnpm run build:firefox-sources
         shell: bash

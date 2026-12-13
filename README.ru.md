@@ -20,14 +20,14 @@ Cloudhood — это мощное браузерное расширение, к�
 
 - **Управление заголовками**: Создание, редактирование и управление пользовательскими HTTP заголовками
 - **Система профилей**: Организация заголовков в переиспользуемые профили
-- **Кроссплатформенность**: Работает в Chrome и Firefox
+- **Кроссплатформенность**: Работает в Chrome, Firefox и Safari на macOS
 - **Импорт/Экспорт**: Обмен профилями между устройствами и участниками команды
 - **Применение в реальном времени**: Заголовки применяются мгновенно к веб-запросам
 - **Современный UI**: Чистый, интуитивный интерфейс на React и TypeScript
 
 ### Как это работает
 
-Переопределения заголовков управляются через popup расширения Chrome (React приложение), сохраняются в локальном хранилище браузера и применяются к исходящим запросам страниц с помощью Chrome Declarative Net Request API.
+Cloudhood сохраняет профили в локальном хранилище браузера. Браузер применяет правила активного профиля к исходящим запросам через API `declarativeNetRequest`.
 
 ## 📚 Документация
 
@@ -41,7 +41,7 @@ Cloudhood — это мощное браузерное расширение, к�
 
 - Node.js >= 20.0.0
 - pnpm >= 10.10.0
-- Браузер Chrome или Firefox
+- Chrome, Firefox или Safari на macOS
 
 ### Установка
 
@@ -79,6 +79,17 @@ pnpm dev:firefox
 4. Выберите файл `build/firefox/manifest.json`
 
 Watcher пересобирает popup при изменении его исходных файлов. Автоматический reload для Firefox сейчас не поддерживается, поэтому после пересборки нажмите "Перезагрузить" для Cloudhood на странице `about:debugging`. Если изменился `src/background.ts`, остановите watcher, выполните `pnpm build:firefox` и снова запустите `pnpm dev:firefox`.
+
+#### Safari на macOS
+
+Для кастомных заголовков вроде `cp-front-header` используйте [Safari Technology Preview](https://developer.apple.com/safari/download/) версии [257 или новее](https://webkit.org/blog/18652/release-notes-for-safari-technology-preview-257/). В Safari 27.2 WebKit отклоняет такие имена. Cloudhood покажет их в предупреждении и применит остальные поддерживаемые правила.
+
+1. Выполните `pnpm build:safari` и `pnpm check:safari-build` или скачайте Safari ZIP из GitHub Releases.
+2. В дополнительных настройках браузера включите функции для веб-разработчиков. На вкладке Developer выберите **Add Temporary Extension…** и укажите папку `build/safari` или ZIP.
+3. Включите Cloudhood и разрешите доступ к нужным сайтам. Если страница обращается к API на другом домене, разрешите доступ и к нему.
+4. В профиле сначала задайте URL-фильтр, затем добавьте тестовый заголовок. Проверьте запрос в Network и повторите его на паузе. Без активных фильтров заголовки действуют на всех разрешённых сайтах.
+
+Safari удаляет [временное расширение](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) через 24 часа или при выходе из браузера. Экспортируйте профиль перед выходом. Для [сборки приложения с подписью](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari) выполните `xcrun safari-web-extension-packager build/safari --macos-only --project-location build/safari-xcode` и настройте Signing в созданном проекте Xcode.
 
 ## 🧪 Тестирование
 
@@ -189,9 +200,9 @@ npm run build:firefox-sources
 Запустите workflow `Release` из ветки `main`, чтобы опубликовать синхронный релиз. Workflow:
 
 1. Определяет следующую общую версию по коммитам после последнего тега `v*`
-2. Применяет одинаковую версию к `package.json` и manifest-файлам обоих браузеров
-3. Собирает расширения для Chrome и Firefox
-4. Создает ZIP архивы для обеих платформ
+2. Применяет одинаковую версию к `package.json` и манифестам трёх браузеров
+3. Собирает расширения для Chrome, Firefox и Safari
+4. Создает ZIP архивы для трёх браузеров
 5. Создает архив исходного кода для подачи в Firefox Add-ons
 6. Публикует в Chrome Web Store и Firefox Add-ons (с исходным кодом)
 7. Создает GitHub Release со всеми архивами и списком коммитов

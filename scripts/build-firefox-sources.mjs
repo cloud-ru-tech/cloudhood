@@ -40,6 +40,7 @@ const REQUIRED_FILES = [
   'vite.background.config.ts',
   'manifest.chromium.json',
   'manifest.firefox.json',
+  'manifest.safari.json',
 ];
 
 // Specific files to include at the project root

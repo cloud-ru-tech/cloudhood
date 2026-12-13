@@ -53,10 +53,18 @@ jobs:
           FIREFOX_EXTENSION_ID: ${{ secrets.FIREFOX_EXTENSION_ID }}
         run: pnpm build:firefox
 
+      - name: Build Safari extension
+        run: pnpm build:safari
+
       - name: Check release builds
         env:
           FIREFOX_EXTENSION_ID: ${{ secrets.FIREFOX_EXTENSION_ID }}
         run: pnpm check:extension-builds
+
+      - name: Pack Safari extension
+        run: |
+          cd build/safari
+          zip -r ../../cloudhood-safari-${{ steps.release.outputs.tag }}.zip .
 
       - name: Pack Firefox extension
         run: |
@@ -76,7 +84,7 @@ jobs:
         run: |
           git config --local user.name github-actions
           git config --local user.email github-actions@github.com
-          git add package.json manifest.chromium.json manifest.firefox.json
+          git add package.json manifest.chromium.json manifest.firefox.json manifest.safari.json
           git commit -m "ci: bump version to $VERSION [skip ci]"
           git push
           git tag "$TAG"
@@ -89,6 +97,7 @@ jobs:
           path: |
             cloudhood-chrome-${{ steps.release.outputs.tag }}.zip
             cloudhood-firefox-${{ steps.release.outputs.tag }}.zip
+            cloudhood-safari-${{ steps.release.outputs.tag }}.zip
             cloudhood-firefox-sources-${{ steps.release.outputs.tag }}.zip
             release-notes.md
 
@@ -112,6 +121,7 @@ jobs:
           files: |
             cloudhood-chrome-${{ needs.build.outputs.tag }}.zip
             cloudhood-firefox-${{ needs.build.outputs.tag }}.zip
+            cloudhood-safari-${{ needs.build.outputs.tag }}.zip
             cloudhood-firefox-sources-${{ needs.build.outputs.tag }}.zip
 
   publish-chrome:

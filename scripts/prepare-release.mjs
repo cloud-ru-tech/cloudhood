@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 
-const jsonFiles = ['package.json', 'manifest.chromium.json', 'manifest.firefox.json'];
+const jsonFiles = ['package.json', 'manifest.chromium.json', 'manifest.firefox.json', 'manifest.safari.json'];
 
 function git(...args) {
   return execFileSync('git', args, { encoding: 'utf8' }).trim();

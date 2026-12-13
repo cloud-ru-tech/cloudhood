@@ -83,7 +83,7 @@ export function RequestHeaderRow({ onMove, isStuck, ...props }: RequestHeaderRow
       {isStuck && (
         <Tooltip
           data-test-id='header-stuck-warning-tooltip'
-          tip="This header couldn't be applied by Chrome. Try toggling it or restarting the browser."
+          tip="This header rule couldn't be updated. Try toggling it or restarting the browser."
           placement='top'
         >
           <span data-test-id='header-stuck-warning' style={{ display: 'flex' }}>

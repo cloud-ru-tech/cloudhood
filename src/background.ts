@@ -286,8 +286,10 @@ async function refreshBadgeFromStorage(result: Record<string, unknown>, currentT
   const selectedProfileId = result[BrowserStorageKey.SelectedProfile];
   const selectedProfile =
     profiles.find(profile => profile.id === selectedProfileId) ?? (profiles.length > 0 ? profiles[0] : undefined);
+  const health = result[BrowserStorageKey.DnrHealth] as { rejectedHeaders?: string[]; ok?: boolean } | undefined;
+  const rejected = new Set(health?.rejectedHeaders);
   const activeHeaders = (selectedProfile?.requestHeaders ?? []).filter(
-    ({ disabled, name, value }) => !disabled && validateHeader(name, value),
+    ({ disabled, name, value }) => !disabled && !rejected.has(name) && validateHeader(name, value),
   );
   const activeUrlFilters = (selectedProfile?.urlFilters ?? [])
     .filter(({ disabled, value }) => !disabled && value.trim())
@@ -301,9 +303,9 @@ async function refreshBadgeFromStorage(result: Record<string, unknown>, currentT
     activeUrlFilters.some(filter => doesUrlMatchFilter(currentTabUrl, filter));
   const activeRulesCount =
     countActiveHeadersForUrl(activeHeaders, activeUrlFilters, currentTabUrl) +
-    (urlMatchesCurrentTab ? activeCookies.length : 0);
+    (urlMatchesCurrentTab && (activeUrlFilters.length || !rejected.has('cookie')) ? activeCookies.length : 0);
 
-  await setIconBadge({ isPaused, activeRulesCount });
+  await setIconBadge({ isPaused, activeRulesCount, hasDnrMismatch: health?.ok === false });
 }
 
 async function applyHeadersFromStorageQueue(reason: string) {
@@ -393,7 +395,7 @@ async function applyHeadersFromStorageQueue(reason: string) {
           const prevMeta = { ...lastAppliedMeta };
           const currentTabUrl = await getCurrentTabUrl();
 
-          const [{ stuckRuleIds }] = await Promise.all([
+          const [{ stuckRuleIds, rejectedHeaders = [], hasUnrecognizedHeaders }] = await Promise.all([
             setBrowserHeaders(result, {
               applyId,
               reason: lastRequestedReason,
@@ -403,7 +405,13 @@ async function applyHeadersFromStorageQueue(reason: string) {
             setBrowserCookies(result),
           ]);
           await browser.storage.local.set({
-            [BrowserStorageKey.DnrHealth]: { ok: stuckRuleIds.length === 0, stuckRuleIds, updatedAt: Date.now() },
+            [BrowserStorageKey.DnrHealth]: {
+              ok: stuckRuleIds.length === 0 && rejectedHeaders.length === 0,
+              stuckRuleIds,
+              rejectedHeaders,
+              hasUnrecognizedHeaders,
+              updatedAt: Date.now(),
+            },
           });
 
           lastAppliedStorageFingerprint = fp;
@@ -590,6 +598,7 @@ browser.tabs.onActivated.addListener(async activeInfo => {
     BrowserStorageKey.Profiles,
     BrowserStorageKey.SelectedProfile,
     BrowserStorageKey.IsPaused,
+    BrowserStorageKey.DnrHealth,
   ]);
 
   logger.debug('Tab activation storage data:', result);
@@ -619,6 +628,7 @@ browser.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
     BrowserStorageKey.Profiles,
     BrowserStorageKey.SelectedProfile,
     BrowserStorageKey.IsPaused,
+    BrowserStorageKey.DnrHealth,
   ]);
 
   if (Object.keys(result).length) {

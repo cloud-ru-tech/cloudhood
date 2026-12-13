@@ -7,6 +7,8 @@ import { parseDnrHealth } from './parse';
 export type DnrHealth = {
   ok: boolean;
   stuckRuleIds: number[];
+  rejectedHeaders?: string[];
+  hasUnrecognizedHeaders?: boolean;
   updatedAt: number;
 };
 

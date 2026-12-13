@@ -95,6 +95,67 @@ describe('setBrowserHeaders – DNR recovery', () => {
     vi.useRealTimers();
   });
 
+  it('uses native modifyHeaders for custom headers on supported WebKit versions', async () => {
+    mockDnr.getDynamicRules.mockResolvedValue([]);
+    mockDnr.updateDynamicRules.mockResolvedValue(undefined);
+    const result = await setBrowserHeaders({
+      [BrowserStorageKey.Profiles]: [
+        { id: 'test', requestHeaders: [{ id: 1, name: 'cp-front-header', value: 'FF-0000' }] },
+      ],
+    });
+
+    expect(result.rejectedHeaders).toEqual([]);
+    const rule = mockDnr.updateDynamicRules.mock.calls[0][0].addRules[0];
+    expect(rule.action.requestHeaders).toEqual([{ header: 'cp-front-header', value: 'FF-0000', operation: 'set' }]);
+    expect(rule.condition.resourceTypes).toEqual(expect.arrayContaining(['main_frame', 'xmlhttprequest']));
+    for (const type of ['object', 'csp_report']) {
+      expect(rule.condition.resourceTypes.includes(type)).toBe(process.env.BROWSER !== 'safari');
+    }
+  });
+
+  it('preserves removals and matching rules when WebKit rejects a header across filters', async () => {
+    mockDnr.getDynamicRules.mockResolvedValueOnce([makeStaleRule()]).mockResolvedValue([]);
+    mockDnr.updateDynamicRules
+      .mockImplementationOnce(() => {
+        throw new Error('Rule with id 1 is invalid. The header `cp-front-header` is not recognized.');
+      })
+      .mockResolvedValue(undefined);
+    const result = await setBrowserHeaders({
+      [BrowserStorageKey.Profiles]: [
+        {
+          id: 'test',
+          requestHeaders: [
+            { id: 1, name: 'cp-front-header', value: 'FF-0000' },
+            { id: 2, name: 'Accept-Language', value: 'fr' },
+          ],
+          urlFilters: [{ value: 'example.com' }, { value: 'example.org' }],
+        },
+      ],
+    });
+
+    expect(result.rejectedHeaders).toEqual(['cp-front-header']);
+    expect(result.hasUnrecognizedHeaders).toBe(true);
+    expect(mockDnr.updateDynamicRules).toHaveBeenCalledTimes(2);
+    expect(mockDnr.updateDynamicRules).toHaveBeenLastCalledWith({
+      removeRuleIds: [STALE_RULE_ID],
+      addRules: [expect.objectContaining({ id: 2 }), expect.objectContaining({ id: 10002 })],
+    });
+    expect(mockDnr.updateSessionRules).not.toHaveBeenCalled();
+  });
+
+  it('distinguishes protected headers from unrecognized custom names', async () => {
+    mockDnr.getDynamicRules.mockResolvedValue([]);
+    mockDnr.updateDynamicRules.mockRejectedValueOnce(new Error('The request header `Host` cannot be modified.'));
+    const result = await setBrowserHeaders({
+      [BrowserStorageKey.Profiles]: [
+        { id: 'test', requestHeaders: [{ id: 1, name: 'Host', value: 'cloudhood.invalid' }] },
+      ],
+    });
+
+    expect(result.rejectedHeaders).toEqual(['Host']);
+    expect(result.hasUnrecognizedHeaders).toBe(false);
+  });
+
   describe('happy path – disabled header rule is removed', () => {
     it('calls updateDynamicRules to remove the stale rule when Chrome API succeeds', async () => {
       mockDnr.getDynamicRules.mockResolvedValue([makeStaleRule()]);
