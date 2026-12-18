@@ -6,7 +6,11 @@ import { parseDnrHealth } from './parse';
 
 export type DnrHealth = {
   ok: boolean;
+  headerFailure?: boolean;
+  cookieFailure?: boolean;
   stuckRuleIds: number[];
+  rejectedHeaders?: string[];
+  hasUnrecognizedHeaders?: boolean;
   updatedAt: number;
 };
 

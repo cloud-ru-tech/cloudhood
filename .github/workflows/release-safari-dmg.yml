@@ -1,0 +1,126 @@
+name: Release Safari DMG
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+      expected-sha:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag (vX.Y.Z)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-safari-dmg-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: |
+      github.ref == 'refs/heads/main' &&
+      contains(fromJson('["Egorzaa", "JustPilz", "Kirrrusha", "AndreyTheWeb"]'), github.actor)
+    runs-on: ubuntu-latest
+    outputs:
+      should-build: ${{ steps.release.outputs.should-build }}
+      sha: ${{ steps.release.outputs.sha }}
+      digest: ${{ steps.release.outputs.digest }}
+      release-id: ${{ steps.release.outputs.release-id }}
+    steps:
+      - name: Resolve the published release and Safari ZIP
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          EXPECTED_SHA: ${{ inputs.expected-sha }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          repo="repos/$GITHUB_REPOSITORY"
+          sha=$(gh api "$repo/git/ref/tags/$TAG" --jq .object.sha)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          if [[ -n "$EXPECTED_SHA" ]]; then
+            test "$sha" = "$EXPECTED_SHA"
+          else
+            # A manual build may only package a release commit already included in main.
+            test "$(gh api "$repo/compare/$sha...main" --jq .merge_base_commit.sha)" = "$sha"
+          fi
+          release=$(gh api "$repo/releases/tags/$TAG")
+          id=$(jq -er 'select(.draft == false) | .id' <<< "$release")
+          if jq -e --arg name "Cloudhood-$TAG.dmg" \
+            'any(.assets[]; .name == $name and .state == "uploaded")' <<< "$release" >/dev/null; then
+            echo "::notice::Cloudhood-$TAG.dmg is already published. Skipping build and upload."
+            echo "should-build=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          digest=$(jq -er --arg name "cloudhood-safari-$TAG.zip" \
+            '.assets[] | select(.name == $name and .state == "uploaded") | .digest' <<< "$release")
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "should-build=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "release-id=$id" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: verify
+    if: needs.verify.outputs.should-build == 'true'
+    uses: ./.github/workflows/safari-dmg.yml
+    with:
+      build-id: ${{ inputs.tag }}
+      release-sha: ${{ needs.verify.outputs.sha }}
+      release-zip-digest: ${{ needs.verify.outputs.digest }}
+      dmg-artifact: cloudhood-safari-dmg-${{ inputs.tag }}
+
+  publish:
+    needs: [verify, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified Safari DMG
+        uses: actions/download-artifact@v8
+        with:
+          name: cloudhood-safari-dmg-${{ inputs.tag }}
+
+      - name: Recheck the release and attach the DMG
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          SHA: ${{ needs.verify.outputs.sha }}
+          RELEASE_ID: ${{ needs.verify.outputs.release-id }}
+          DIGEST: ${{ needs.verify.outputs.digest }}
+        run: |
+          set -euo pipefail
+          test -s "Cloudhood-$TAG.dmg"
+          repo="repos/$GITHUB_REPOSITORY"
+          release=$(gh api "$repo/releases/tags/$TAG")
+          jq -e --arg id "$RELEASE_ID" --arg zip "cloudhood-safari-$TAG.zip" --arg digest "$DIGEST" \
+            '(.id | tostring) == $id and .draft == false and any(.assets[]; .name == $zip and .digest == $digest)' \
+            <<< "$release" >/dev/null
+          test "$(gh api "$repo/git/ref/tags/$TAG" --jq .object.sha)" = "$SHA"
+          if jq -e --arg name "Cloudhood-$TAG.dmg" \
+            'any(.assets[]; .name == $name and .state == "uploaded")' <<< "$release" >/dev/null; then
+            echo "::notice::Cloudhood-$TAG.dmg was published during the build. Skipping upload."
+            exit 0
+          fi
+          # A failed GitHub upload can reserve the name with an empty starter asset.
+          # Recheck that exact ID before cleanup. Never replace a completed download.
+          dmg="Cloudhood-$TAG.dmg"
+          partial=$(jq -r --arg name "$dmg" \
+            '.assets[] | select(.name == $name and .state == "starter" and .size == 0) | .id' <<< "$release")
+          if [[ -n "$partial" ]]; then
+            [[ "$partial" =~ ^[0-9]+$ ]]
+            asset="$repo/releases/assets/$partial"
+            gh api "$asset" | jq -e --arg name "$dmg" \
+              '.name == $name and .state == "starter" and .size == 0' >/dev/null
+            gh api --method DELETE "$asset"
+          fi
+          gh release upload "$TAG" "$dmg" --repo "$GITHUB_REPOSITORY"

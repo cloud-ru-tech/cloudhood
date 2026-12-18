@@ -144,7 +144,15 @@ async function sessionRulesFallback(
   }
 }
 
-const allResourceTypes = [
+function getRejectedHeader(error: unknown) {
+  const match =
+    /The (?:request )?header `(.+)` (is not recognized|cannot be modified|does not support the `append` operation)\./.exec(
+      String(error),
+    );
+  return match && { name: match[1], unrecognized: match[2] === 'is not recognized' };
+}
+
+const resourceTypes = [
   'main_frame',
   'sub_frame',
   'stylesheet',
@@ -159,6 +167,13 @@ const allResourceTypes = [
   'websocket',
   'other',
 ] as browser.DeclarativeNetRequest.ResourceType[];
+
+// WebKit remaps the entire list when it encounters unsupported resource types.
+// Including either of these prevents main_frame and xmlhttprequest from matching.
+const allResourceTypes =
+  process.env.BROWSER === 'safari'
+    ? resourceTypes.filter(type => type !== 'object' && type !== 'csp_report')
+    : resourceTypes;
 
 function getRulesForHeader(header: RequestHeader, urlFilters: string[]): browser.DeclarativeNetRequest.Rule[] {
   // If there are no URL filters, apply the header to all URLs
@@ -207,6 +222,8 @@ type SetBrowserHeadersMeta = {
 export type SetBrowserHeadersResult = {
   /** Rule IDs that are still active in Chrome DNR but should have been removed (disabled headers) */
   stuckRuleIds: number[];
+  rejectedHeaders: string[];
+  hasUnrecognizedHeaders: boolean;
 };
 
 export async function setBrowserHeaders(
@@ -332,7 +349,9 @@ export async function setBrowserHeaders(
     });
   }
 
-  const addRules = [...headerRules, ...cookieRules];
+  let addRules = [...headerRules, ...cookieRules];
+  const rejectedHeaders = new Set<string>();
+  let hasUnrecognizedHeaders = false;
 
   const removeDynamicRuleIds = currentDynamicRules.map(item => item.id);
   const removeSessionRuleIds = currentSessionRules.map(item => item.id);
@@ -378,6 +397,21 @@ export async function setBrowserHeaders(
           lastError = null;
           break;
         } catch (err) {
+          // WebKit validates the entire batch before applying removals. Drop only
+          // explicitly rejected names and retry the smaller batch atomically.
+          const rejected = getRejectedHeader(err);
+          if (rejected && addRules.some(rule => rule.action.requestHeaders?.[0]?.header === rejected.name)) {
+            rejectedHeaders.add(rejected.name);
+            hasUnrecognizedHeaders ||= rejected.unrecognized;
+            addRules = addRules.filter(rule => rule.action.requestHeaders?.[0]?.header !== rejected.name);
+            lastError = null;
+            if (!addRules.length && !removeDynamicRuleIds.length) break;
+            attempt--;
+            continue;
+          }
+          // Clearing rules cannot repair a rejected input. Preserve the last atomic state.
+          if (/invalid call to declarativeNetRequest|invalid rule|rule with id .* is invalid/i.test(String(err)))
+            throw err;
           lastError = err;
           logger.warn(`DNR updateDynamicRules failed (attempt ${attempt}/${MAX_RETRIES}):`, err);
           if (attempt < MAX_RETRIES) {
@@ -478,9 +512,15 @@ export async function setBrowserHeaders(
     const urlMatchesCurrentTab =
       activeUrlFilters.length === 0 || !tabUrl || activeUrlFilters.some(filter => doesUrlMatchFilter(tabUrl, filter));
     const activeCookiesCount = urlMatchesCurrentTab ? activeCookies.length : 0;
+    const appliedHeaders = activeHeaders.filter(header => !rejectedHeaders.has(header.name));
     const activeRulesCount =
-      countActiveHeadersForUrl(activeHeaders, activeUrlFilters, currentTabUrl) + activeCookiesCount;
-    await setIconBadge({ isPaused, activeRulesCount, hasDnrMismatch: stuckRuleIds.length > 0 });
+      countActiveHeadersForUrl(appliedHeaders, activeUrlFilters, currentTabUrl) +
+      (rejectedHeaders.has('cookie') && !activeUrlFilters.length ? 0 : activeCookiesCount);
+    await setIconBadge({
+      isPaused,
+      activeRulesCount,
+      hasDnrMismatch: stuckRuleIds.length > 0 || rejectedHeaders.size > 0,
+    });
 
     // Counteract stuck dynamic rules that are injecting headers which should be disabled.
     // On the next successful apply these session rules are cleaned up automatically because
@@ -530,7 +570,7 @@ export async function setBrowserHeaders(
       }
     }
 
-    return { stuckRuleIds };
+    return { stuckRuleIds, rejectedHeaders: [...rejectedHeaders], hasUnrecognizedHeaders };
   } catch (err) {
     logger.error('Failed to update dynamic rules:', err);
     logger.groupEnd();

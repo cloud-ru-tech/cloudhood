@@ -17,8 +17,19 @@ The calculated version is written to:
 - `package.json`
 - `manifest.chromium.json`
 - `manifest.firefox.json`
+- `manifest.safari.json`
 
-The workflow creates a matching Git tag, for example `v1.9.1`, and a GitHub Release with versioned Chrome, Firefox, and Firefox sources archives. Release notes contain the commits since the previous release tag.
+After validating the browser ZIPs, the workflow pushes the version commit and tag atomically. Immediately before publishing GitHub Release, it checks that the remote tag still points to this exact commit. If the tag has moved or disappeared, publication stops. The Chrome and Firefox store uploads and macOS packaging start independently after the ZIPs are published.
+
+If GitHub Release publication fails after the tag was pushed, choose **Re-run failed jobs** in the original run. The `github-release` job reuses the built archives and verifies the remote tag again. A repeated `release-tag` job also checks the existing tag against the expected parent commit and file tree.
+
+### Retry the macOS image
+
+If only the DMG failed, run **Actions → Release Safari DMG → Run workflow** on `main` and enter an existing release tag such as `v1.13.0`. The workflow checks that the tagged commit belongs to `main`, downloads the published Safari ZIP, verifies its SHA-256 digest and packages it using the tagged source. A separate upload job checks the tag, release ID and ZIP digest again before attaching `Cloudhood-v<version>.dmg`. If the DMG is already published, the workflow skips the macOS build and upload. Neither store build is republished. If GitHub left an empty `starter` asset after a failed upload, the workflow rechecks its ID, name, state and size before removing the placeholder and retrying.
+
+PR artifacts expire after 14 days. Release archives and DMGs use the same repository retention policy. Configure retention for at least 30 days to cover GitHub’s retry window. The manual DMG workflow uses the GitHub Release ZIP and can run after Actions artifacts expire.
+
+Safari DMGs use ad hoc signing for tests and require no Apple secrets. See [Developer ID distribution](safari/README.md#team-distribution-outside-the-mac-app-store) for team builds.
 
 ## Required Secrets
 

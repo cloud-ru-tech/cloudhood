@@ -37,8 +37,9 @@ export const DnrWarningBanner = styled.div`
   padding: 8px 12px;
   background: ${themeVars.sn.theme.color.orange.background};
   color: ${themeVars.sn.theme.color.orange.text};
-  font-size: 12px;
-  line-height: 16px;
+  overflow-wrap: anywhere;
+  max-height: 80px;
+  overflow-y: auto;
 
   svg {
     color: ${themeVars.sn.theme.color.orange.accent};

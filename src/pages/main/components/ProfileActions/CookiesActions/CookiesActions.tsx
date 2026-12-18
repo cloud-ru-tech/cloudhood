@@ -32,14 +32,10 @@ export function CookiesActions() {
         data-test-id='request-cookies-help-tooltip'
         tip={
           <S.Ul>
-            <S.Li>Cookies are added to existing browser cookies for matching URLs</S.Li>
-            <S.Li>⚠️ At least one URL filter is required for cookies to work</S.Li>
-            <S.Li>example.com - exact domain match</S.Li>
-            <S.Li>https://api.example.com/* - all API requests via HTTPS</S.Li>
-            <S.Li>*://example.com/* - requests via any protocol</S.Li>
-            <S.Li>*://domain*/* - matches subdomains like domain-dev, domain.cloud</S.Li>
-            <S.Li>* means &quot;any value&quot;, /* - all paths</S.Li>
-            <S.Li>⚠️ *://domain/* and *://domain/ won&apos;t match subdomains</S.Li>
+            <S.Li>Use a specific host, such as https://example.com/* or *://example.com/*.</S.Li>
+            <S.Li>Filtered cookies use the browser cookie store. Pause to restore unchanged session cookies.</S.Li>
+            <S.Li>Persistent or broader-scope cookies are protected.</S.Li>
+            <S.Li>Without filters, cookies are sent to all permitted sites.</S.Li>
           </S.Ul>
         }
         placement='top'

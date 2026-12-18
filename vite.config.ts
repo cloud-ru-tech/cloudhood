@@ -82,7 +82,9 @@ const copyBrowserExtensionFiles = (targetBrowser: string, outDir: string, isDev:
 
   // Copy manifest file LAST to ensure it's available only when everything is ready
   let manifestSrc: string;
-  if (isDev) {
+  if (targetBrowser === 'safari') {
+    manifestSrc = 'manifest.safari.json';
+  } else if (isDev) {
     manifestSrc = 'manifest.dev.json';
   } else {
     manifestSrc = targetBrowser === 'firefox' ? 'manifest.firefox.json' : 'manifest.chromium.json';
@@ -208,7 +210,7 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       outDir: `build/${targetBrowser}`,
-      emptyOutDir: false, // Do not clear the folder during build to avoid deleting background.bundle.js
+      emptyOutDir: targetBrowser === 'safari', // Safari builds the background bundle after the UI.
       sourcemap: !isProduction,
       chunkSizeWarningLimit: 1000,
       minify: isProduction ? 'terser' : false,

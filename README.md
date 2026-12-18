@@ -20,14 +20,14 @@ Cloudhood is a powerful browser extension that allows users to control HTTP requ
 
 - **Header Management**: Create, edit, and manage custom HTTP headers
 - **Profile System**: Organize headers into reusable profiles
-- **Cross-Browser Support**: Works on Chrome and Firefox
+- **Cross-Browser Support**: Works on Chrome, Firefox and Safari on macOS
 - **Import/Export**: Share profiles between devices and team members
 - **Real-time Application**: Headers are applied instantly to web requests
 - **Modern UI**: Clean, intuitive interface built with React and TypeScript
 
 ### How It Works
 
-Header overrides are managed through a Chrome extension popup (React application), stored in browser local storage, and applied to upstream page requests using Chrome's Declarative Net Request API.
+Cloudhood saves profiles in local extension storage. The browser applies the active profile to outgoing requests using the `declarativeNetRequest` API.
 
 ## 📚 Documentation
 
@@ -41,7 +41,7 @@ Header overrides are managed through a Chrome extension popup (React application
 
 - Node.js >= 20.0.0
 - pnpm >= 10.10.0
-- Chrome or Firefox browser
+- Chrome, Firefox or Safari on macOS
 
 ### Installation
 
@@ -79,6 +79,23 @@ pnpm dev:firefox
 4. Select `build/firefox/manifest.json`
 
 The watcher rebuilds the popup when its source files change. Automatic reload is not currently supported for Firefox, so click "Reload" for Cloudhood on the `about:debugging` page after a rebuild. If `src/background.ts` changes, stop the watcher, run `pnpm build:firefox`, and start `pnpm dev:firefox` again.
+
+#### Safari on macOS
+
+**Mac app** — Open the DMG, drag Cloudhood into Applications and launch it. Enable Cloudhood in Safari Technology Preview → Settings → Extensions. Grant access to the relevant sites and API domains. Export your profiles before disabling any temporary installation and import them in the app extension. Only enable one copy at a time.
+
+Build the universal app and disk image with `pnpm build:safari-app` on macOS with Xcode. Run `pnpm test:safari-app` with Safari Technology Preview installed in Applications on macOS 15.4 or newer. Local `-test.dmg` builds and the DMGs from PRs and GitHub Releases use ad hoc signing. macOS can block them on another Mac, and Safari requires Developer → Allow unsigned extensions on each browser launch. See [signing and distribution](safari/README.md) for team builds.
+
+For custom headers such as `cp-front-header`, use [Safari Technology Preview](https://developer.apple.com/safari/download/) [257 or later](https://webkit.org/blog/18652/release-notes-for-safari-technology-preview-257/). Safari 27.2 rejects these names. Cloudhood lists rejected headers in the popup and applies the remaining supported rules.
+
+**Temporary installation without the Mac app**
+
+1. Run `pnpm build:safari` and `pnpm check:safari-build`, or download the Safari ZIP from GitHub Releases.
+2. In Safari Settings → Advanced, enable features for web developers. Under Developer, choose **Add Temporary Extension…** and select `build/safari` or the ZIP.
+3. Enable Cloudhood and grant access to the sites you use, including any separate API domains.
+4. Set a URL filter before adding a test header. Inspect the request in Network, then pause Cloudhood and repeat. Without active filters, headers apply to all permitted sites.
+
+Safari removes [temporary extensions](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) after 24 hours or when you quit. Export your profile before quitting. To [package a signed app](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari), run `xcrun safari-web-extension-packager build/safari --macos-only --project-location build/safari-xcode` and configure signing in the generated Xcode project.
 
 ## 🧪 Testing
 
@@ -205,12 +222,13 @@ Creates a ZIP archive with source code required for Firefox Add-ons submission. 
 Run the `Release` workflow from the `main` branch to publish a synchronized release. The workflow:
 
 1. Determines the next shared version from commits since the latest `v*` tag
-2. Applies the same version to `package.json` and both browser manifests
-3. Builds extensions for Chrome and Firefox
-4. Creates ZIP archives for both platforms
+2. Applies the same version to `package.json` and all three browser manifests
+3. Builds extensions for Chrome, Firefox and Safari
+4. Creates ZIP archives for all three browsers
 5. Creates source code archive for Firefox Add-ons submission
-6. Publishes to Chrome Web Store and Firefox Add-ons (with source code)
-7. Creates a GitHub Release with all archives and a commit list
+6. Creates a GitHub Release with the ZIP archives and a commit list
+7. Publishes to Chrome Web Store and Firefox Add-ons (with source code)
+8. In parallel with the store uploads, packages the published Safari ZIP as a macOS app and attaches the verified DMG to the release. A DMG failure does not block the stores
 
 See [Release setup](RELEASE_SETUP.md) for details on configuring the release automation.
 

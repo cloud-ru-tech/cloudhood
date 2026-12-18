@@ -1,11 +1,11 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, lstatSync, readFileSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
 import process from 'node:process';
 
 const rootDir = resolve(process.cwd());
 const requestedBrowsers = process.argv.slice(2);
-const browsers = requestedBrowsers.length ? requestedBrowsers : ['chrome', 'firefox'];
-const knownBrowsers = new Set(['chrome', 'firefox']);
+const knownBrowsers = new Set(['chrome', 'firefox', 'safari']);
+const browsers = requestedBrowsers.length ? requestedBrowsers : [...knownBrowsers];
 const errors = [];
 
 function readManifest(browser) {
@@ -110,14 +110,85 @@ function checkFirefoxBuild() {
   }
 }
 
+// Follow the local URLs emitted by Vite, including lazy chunks and CSS font assets.
+// This also runs on the macOS packaging runner without node_modules.
+function checkSafariResources(manifest) {
+  const root = resolve(rootDir, 'build/safari');
+  const pending = new Set([
+    'popup.html', 'options.html', 'background.bundle.js', 'img/paused-icon-38.png',
+    ...Object.values(manifest.icons ?? {}), ...Object.values(manifest.action?.default_icon ?? {}),
+  ]);
+  if (!manifest.icons?.[128] || !manifest.action?.default_icon?.[38]) {
+    errors.push('Missing Safari application or toolbar icon in manifest.');
+  }
+
+  for (const name of pending) {
+    const path = resolve(root, name);
+    const stat = lstatSync(path, { throwIfNoEntry: false });
+    if (!path.startsWith(root + sep) || !stat?.isFile() || !stat.size) {
+      errors.push(`Missing or empty Safari resource: ${name}`);
+      continue;
+    }
+    if (!/\.(html|js|css)$/.test(name)) continue;
+    const source = readFileSync(path, 'utf8');
+    const base = new URL(name, 'https://extension.invalid/');
+    function add(reference) {
+      const url = new URL(reference, base);
+      if (url.origin !== base.origin) {
+        errors.push(`Non-local resource in ${name}`);
+        return;
+      }
+      pending.add(decodeURIComponent(url.pathname.slice(1)));
+    }
+    if (name.endsWith('.html')) {
+      const entry = name.replace('.html', '.bundle.js');
+      const scripts = [...source.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)];
+      if (!scripts.some(([, src]) => new URL(src, base).pathname === '/' + entry)) {
+        errors.push(`Missing ${entry} script in ${name}`);
+      }
+      for (const [, src] of scripts) add(src);
+      for (const [, href] of source.matchAll(/<link\b[^>]*\bhref=["']([^"']+)["']/gi)) add(href);
+    } else if (name.endsWith('.js')) {
+      for (const [, chunk] of source.matchAll(/["'](\.\.?\/[^"'\s]+\.chunk\.js)["']/g)) add(chunk);
+    } else {
+      for (const [, asset] of source.matchAll(/url\(\s*["']?([^)"'\s]+)["']?\s*\)/g)) {
+        if (!asset.startsWith('data:') && !asset.startsWith('#')) add(asset);
+      }
+    }
+  }
+}
+
+function checkSafariBuild() {
+  const manifest = readManifest('safari');
+  checkCommonBuild('safari', manifest);
+  if (!manifest) return;
+
+  checkSafariResources(manifest);
+  if (!manifest.description || manifest.browser_specific_settings) {
+    errors.push('Safari needs a description and a browser-neutral manifest.');
+  }
+  if (manifest.background?.persistent !== false || !manifest.background?.scripts?.includes('background.bundle.js')) {
+    errors.push('Safari needs a nonpersistent background script.');
+  }
+  if (manifest.action?.default_popup !== 'popup.html' || !existsSync(resolve(rootDir, 'build/safari/popup.html'))) {
+    errors.push('Missing Safari popup.');
+  }
+  if (!manifest.host_permissions?.includes('<all_urls>') ||
+      !['storage', 'declarativeNetRequestWithHostAccess', 'tabs', 'cookies'].every(key => manifest.permissions?.includes(key))) {
+    errors.push('Missing Safari extension permissions.');
+  }
+}
+
 for (const browser of browsers) {
   if (!knownBrowsers.has(browser)) {
-    errors.push(`Unknown browser "${browser}". Expected one of: chrome, firefox.`);
+    errors.push(`Unknown browser "${browser}". Expected one of: chrome, firefox, safari.`);
     continue;
   }
 
   if (browser === 'chrome') {
     checkChromeBuild();
+  } else if (browser === 'safari') {
+    checkSafariBuild();
   } else {
     checkFirefoxBuild();
   }
