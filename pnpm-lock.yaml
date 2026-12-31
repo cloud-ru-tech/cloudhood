@@ -13,7 +13,7 @@ overrides:
   fast-uri: 3.1.8
   flatted: 3.4.2
   glob: 10.5.0
-  js-yaml: 4.3.2
+  js-yaml: 4.3.3
   minimatch: 9.0.9
   nanoid: 3.3.19
   '@eslint/eslintrc>minimatch': 3.1.5
@@ -50,8 +50,8 @@ importers:
         specifier: 4.2.2
         version: 4.2.2(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-figma-variables':
-        specifier: 3.1.7
-        version: 3.1.7
+        specifier: 3.1.6
+        version: 3.1.6
       '@cloud-ru/ds-icons':
         specifier: 3.3.0
         version: 3.3.0(react@18.3.1)
@@ -911,8 +911,8 @@ packages:
   '@cloud-ru/ds-fields@4.2.2':
     resolution: {integrity: sha512-iXOc9yPp5nzKOrnYslvOk5CRpd2B3EWqiVWhIVDRc/3nCGTzTqiECAryhVSAXAaaC/o+455Qx57h0yfkqc4ktw==}
 
-  '@cloud-ru/ds-figma-variables@3.1.7':
-    resolution: {integrity: sha512-5uHCb7qVsI2Q7o45HQ6+OS6peKKFlBhJFs5gibqUTq72STfl4TX3bUh2CJY79gwJAOOrh0OLTo+v1/WvdHwkVw==}
+  '@cloud-ru/ds-figma-variables@3.1.6':
+    resolution: {integrity: sha512-C56xsbb6brxSrQU7rVeg4KhYnTpggcCoBLOmwsQCWwGv/aSTYGr9vMWZ8l8ZtQarkmXIzs6M7cBl3ZdGQhG71w==}
 
   '@cloud-ru/ds-icon-predefined@2.0.1':
     resolution: {integrity: sha512-9Y4qJij51ttkmeLOtK+oSfxWV+oXIbBNOdo42AF7n3f/ANYVlX0X0uTQI1BM4XKRjl4aGqtiIi2nRHRM2O95ig==}
@@ -3419,8 +3419,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@4.3.2:
-    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   jsdom@27.4.0:
@@ -5921,7 +5921,7 @@ snapshots:
       - react
       - react-dom
 
-  '@cloud-ru/ds-figma-variables@3.1.7': {}
+  '@cloud-ru/ds-figma-variables@3.1.6': {}
 
   '@cloud-ru/ds-icon-predefined@2.0.1(react@18.3.1)':
     dependencies:
@@ -6592,7 +6592,7 @@ snapshots:
       globals: 14.0.0
       ignore: 5.3.2
       import-fresh: 3.3.1
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       minimatch: 3.1.5
       strip-json-comments: 3.1.1
     transitivePeerDependencies:
@@ -7589,7 +7589,7 @@ snapshots:
   cosmiconfig@8.3.6(typescript@6.0.3):
     dependencies:
       import-fresh: 3.3.1
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       parse-json: 5.2.0
       path-type: 4.0.0
     optionalDependencies:
@@ -7599,7 +7599,7 @@ snapshots:
     dependencies:
       env-paths: 2.2.1
       import-fresh: 3.3.1
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       parse-json: 5.2.0
     optionalDependencies:
       typescript: 6.0.3
@@ -7608,7 +7608,7 @@ snapshots:
     dependencies:
       env-paths: 2.2.1
       import-fresh: 3.3.1
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       parse-json: 5.2.0
     optionalDependencies:
       typescript: 6.0.3
@@ -8625,7 +8625,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@4.3.2:
+  js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
 
