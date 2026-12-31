@@ -1,0 +1,5 @@
+{
+  "runtime": { "block": ["CRITICAL", "HIGH"], "warn": ["MODERATE"] },
+  "build": { "block": ["CRITICAL"], "warn": ["HIGH"] },
+  "unknown": { "block": ["CRITICAL", "HIGH"], "warn": ["MODERATE"] }
+}

@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import { readGraph } from './classify-dependencies.mjs';
+import { readPolicy, evaluate } from './evaluate-policy.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
@@ -63,19 +65,6 @@ async function readJson(path) {
   }
 }
 
-async function readPackageTypes(directory) {
-  const result = await readJson(join(directory, 'package.json'));
-  const prod = new Set(Object.keys(result.value?.dependencies ?? {}));
-  const dev = new Set(Object.keys(result.value?.devDependencies ?? {}));
-  return { prod, dev };
-}
-
-function packageClass(name, packageTypes) {
-  if (packageTypes.prod.has(name)) return { dependencyType: 'direct', environment: 'prod' };
-  if (packageTypes.dev.has(name)) return { dependencyType: 'direct', environment: 'dev' };
-  return { dependencyType: 'transitive', environment: 'unknown' };
-}
-
 function vulnerableRange(affected, name) {
   const match = (affected ?? []).find(item => item.package?.name === name) ?? affected?.[0];
   return (match?.ranges ?? [])
@@ -95,23 +84,22 @@ function fixedFromAffected(affected, name) {
   );
 }
 
-function pnpmFindings(report, packageTypes) {
+function pnpmFindings(report) {
   const findings = [];
   if (report?.advisories && typeof report.advisories === 'object') {
     for (const advisory of Object.values(report.advisories)) {
       const name = advisory.module_name ?? advisory.name ?? 'unknown';
-      findings.push({
+      for (const hit of advisory.findings?.length ? advisory.findings : [{}]) findings.push({
         source: 'pnpm audit',
         ids: idsFrom(advisory.github_advisory_id, advisory.cves, advisory.url, advisory.title),
         severity: normalizeSeverity(advisory.severity),
         packageName: name,
-        installedVersion: firstString(advisory.findings?.map(finding => finding.version)),
+        installedVersion: hit.version ?? '',
         vulnerableRange: advisory.vulnerable_versions ?? '',
         fixedVersion: advisory.patched_versions ?? '',
         fixAvailable: Boolean(advisory.patched_versions && advisory.patched_versions !== '<0.0.0'),
         urls: [advisory.url].filter(Boolean),
-        path: firstString(advisory.findings?.flatMap(finding => finding.paths)),
-        ...packageClass(name, packageTypes),
+        path: firstString(hit.paths ?? []),
       });
     }
   }
@@ -138,7 +126,6 @@ function pnpmFindings(report, packageTypes) {
           fixAvailable: Boolean(fix),
           urls: [advisory.url].filter(Boolean),
           path: '',
-          ...packageClass(name, packageTypes),
         });
       }
     }
@@ -146,7 +133,7 @@ function pnpmFindings(report, packageTypes) {
   return findings;
 }
 
-function osvFindings(report, packageTypes) {
+function osvFindings(report) {
   const findings = [];
   for (const result of report?.results ?? []) {
     for (const item of result.packages ?? []) {
@@ -177,7 +164,6 @@ function osvFindings(report, packageTypes) {
           exploited: Boolean(
             vulnerability.database_specific?.known_exploited || vulnerability.database_specific?.actively_exploited,
           ),
-          ...packageClass(name, packageTypes),
         });
       }
     }
@@ -185,7 +171,7 @@ function osvFindings(report, packageTypes) {
   return findings;
 }
 
-function trivyFindings(report, packageTypes) {
+function trivyFindings(report) {
   const findings = [];
   for (const result of report?.Results ?? []) {
     for (const vulnerability of result.Vulnerabilities ?? []) {
@@ -207,7 +193,6 @@ function trivyFindings(report, packageTypes) {
           vulnerability.ActivelyExploited ||
           (vulnerability.Status === 'affected' && vulnerability.Custom?.KnownExploited),
         ),
-        ...packageClass(name, packageTypes),
       });
     }
   }
@@ -248,21 +233,8 @@ function addFinding(index, finding) {
   for (const id of ids) (entry.ids.add(id), index.aliasToKey.set(id, key));
   entry.sources.add(finding.source);
   entry.severities.set(finding.source, bestSeverity(entry.severities.get(finding.source), finding.severity));
-  let packageKey = `${finding.packageName}@${finding.installedVersion}`;
-  const packageWithMissingVersion = [...entry.packages.entries()].find(
-    ([, pkg]) => pkg.packageName === finding.packageName && (!pkg.installedVersion || !finding.installedVersion),
-  );
-  if (packageWithMissingVersion) packageKey = packageWithMissingVersion[0];
+  const packageKey = `${finding.packageName}@${finding.installedVersion}`;
   const current = entry.packages.get(packageKey) ?? { ...finding };
-  current.installedVersion ||= finding.installedVersion;
-  current.dependencyType =
-    current.dependencyType === 'direct' || finding.dependencyType === 'direct' ? 'direct' : 'transitive';
-  current.environment =
-    current.environment === 'prod' || finding.environment === 'prod'
-      ? 'prod'
-      : current.environment === 'dev' || finding.environment === 'dev'
-        ? 'dev'
-        : 'unknown';
   current.fixedVersion ||= finding.fixedVersion;
   current.vulnerableRange ||= finding.vulnerableRange;
   current.fixAvailable ||= finding.fixAvailable;
@@ -273,7 +245,7 @@ function addFinding(index, finding) {
 }
 
 async function loadScan(directory) {
-  const packageTypes = await readPackageTypes(directory === reportsDir ? process.cwd() : join(directory, 'source'));
+  const graph = readGraph(directory === reportsDir ? process.cwd() : join(directory, 'source'));
   const index = { entries: new Map(), aliasToKey: new Map() };
   const status = await readJson(join(directory, 'scanner-status.json'));
   const errors = [];
@@ -289,10 +261,15 @@ async function loadScan(directory) {
     if (!scanner) errors.push(`${source}: scanner status is missing`);
     else if (scanner.status !== 'success')
       errors.push(`${source}: ${scanner.message ?? 'scanner failed'} (exit ${scanner.exitCode ?? 'unknown'})`);
+    if (source === 'pnpm' && (report.value?.error || !(report.value?.advisories || report.value?.vulnerabilities)))
+      errors.push('pnpm: invalid audit response');
     const parser = { pnpm: pnpmFindings, osv: osvFindings, trivy: trivyFindings }[source];
-    const findings = parser(report.value, packageTypes);
+    const findings = parser(report.value);
     counts[source] = findings.length;
-    findings.forEach(finding => addFinding(index, finding));
+    for (const finding of findings) {
+      const match = graph.get(`${finding.packageName}@${finding.installedVersion}`);
+      addFinding(index, { ...finding, ...(match ?? { environment: 'unknown', dependencyType: 'unknown' }) });
+    }
   }
   return {
     entries: [...index.entries.values()].map(entry => ({
@@ -368,7 +345,7 @@ function sarif(entries) {
         tool: { driver: { name: 'Cloudhood dependency vulnerability aggregation', rules } },
         results: entries.map(entry => ({
           ruleId: entry.ids[0],
-          level: SEVERITY_ORDER[entry.severity] >= 3 ? 'error' : 'warning',
+          level: entry.status === 'blocking' ? 'error' : entry.status === 'info' ? 'note' : 'warning',
           message: {
             text: `${entry.severity}: ${entry.packages.map(pkg => `${pkg.packageName}@${pkg.installedVersion}`).join(', ')}`,
           },
@@ -379,6 +356,8 @@ function sarif(entries) {
   };
 }
 
+const policy = readPolicy(args.policy ?? '.github/security/security-policy.json');
+if (eventName === 'pull_request' && !baselineDir) throw Error('Missing PR baseline');
 const current = await loadScan(reportsDir);
 const baseline = baselineDir ? await loadScan(baselineDir) : null;
 const scannerErrors = [...current.errors, ...(baseline ? baseline.errors.map(error => `baseline ${error}`) : [])];
@@ -402,20 +381,13 @@ for (const entry of rows) {
   deduplicated += Math.max(0, entry.sources.length - 1);
   const exception = exceptions.valid.find(candidate => entry.ids.includes(candidate.id));
   const previous = bestSeverity(...entry.ids.map(id => baselineSeverity.get(id)));
-  const isHigh = SEVERITY_ORDER[entry.severity] >= SEVERITY_ORDER.HIGH;
-  const isNewOrWorse = !isPullRequestPolicy || SEVERITY_ORDER[entry.severity] > SEVERITY_ORDER[previous];
-  let status = 'warning';
-  if (exception) {
+  let status = evaluate(entry, isPullRequestPolicy ? baseline.entries : null, policy);
+  if (exception && !entry.exploited) {
     status = 'temporarily accepted';
     accepted.push({ entry, exception });
-  } else if (isHigh && isNewOrWorse) {
-    status = 'blocking';
-    blocking += 1;
-  } else if (isHigh) {
-    status = 'present in baseline';
-  } else {
-    warnings += 1;
   }
+  if (status === 'blocking') blocking += 1;
+  if (status === 'warning') warnings += 1;
   entry.status = status;
   entry.previousSeverity = previous;
 }
@@ -424,14 +396,23 @@ const sourceTotals = Object.entries(current.counts)
   .map(([source, count]) => `${source}: ${count}`)
   .join(', ');
 const severityDifferences = rows.filter(entry => new Set(entry.severities.values()).size > 1);
-const important = rows.filter(entry => entry.exploited || entry.packages.some(pkg => pkg.environment === 'prod'));
-const policySummary = isPullRequestPolicy
-  ? 'pull request diff against base branch (new or worsened HIGH/CRITICAL block merge)'
-  : 'full dependency tree (HIGH/CRITICAL block merge)';
+const important = rows.filter(entry => entry.exploited || entry.packages.some(pkg => pkg.environment === 'runtime'));
+const policySummary = isPullRequestPolicy ? 'PR changes against base' : 'full dependency tree';
 const summary = [
   '## Dependency vulnerability report',
   '',
+  ...Object.entries(policy).map(([scope, rule]) =>
+    `- ${scope}: block ${rule.block.join(', ')}, warn ${rule.warn.join(', ') || 'none'}`),
+  '- Known exploitation always blocks.',
+  '',
+  '### Dependency paths',
+  ...unique(rows.flatMap(row => row.packages.filter(pkg => pkg.chain).map(pkg =>
+    `- ${pkg.environment}: ${md(pkg.chain.join(' → '))}`))),
+  '',
+  '### Results',
+  '',
   `- Mode: **${policySummary}**`,
+  `- Blocking: **${blocking}**, warnings: **${warnings}**`,
   `- Unique vulnerabilities: **${rows.length}**; deduplicated source matches: **${deduplicated}**`,
   `- Raw findings: ${sourceTotals}`,
   `- Scanner data/scans completed: ${
@@ -440,7 +421,7 @@ const summary = [
       .join(', ') || 'not recorded'
   }`,
   '',
-  '| Severity | Previous | Dependency | Installed | Fixed in | Direct/Transitive | Prod/Dev | IDs | Sources | Status |',
+  '| Severity | Previous | Dependency | Installed | Fixed in | Direct/Transitive | Environment | IDs | Sources | Status |',
   '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
   ...rows.map(entry => {
     const packages = entry.packages;
@@ -528,7 +509,7 @@ if (exceptions.errors.length) {
   process.exitCode = 2;
 } else if (blocking) {
   console.error(
-    `${blocking} vulnerability finding(s) violate the ${isPullRequestPolicy ? 'pull request' : 'full-tree'} HIGH/CRITICAL policy.`,
+    `${blocking} vulnerability finding(s) violate the ${isPullRequestPolicy ? 'pull request' : 'full-tree'} environment policy.`,
   );
   process.exitCode = 1;
 } else {
