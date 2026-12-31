@@ -50,8 +50,8 @@ importers:
         specifier: 4.2.2
         version: 4.2.2(@cloud-ru/ds-locale@1.0.0)(@types/react@18.3.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@cloud-ru/ds-figma-variables':
-        specifier: 3.1.6
-        version: 3.1.6
+        specifier: 3.1.5
+        version: 3.1.5
       '@cloud-ru/ds-icons':
         specifier: 3.3.0
         version: 3.3.0(react@18.3.1)
@@ -911,8 +911,8 @@ packages:
   '@cloud-ru/ds-fields@4.2.2':
     resolution: {integrity: sha512-iXOc9yPp5nzKOrnYslvOk5CRpd2B3EWqiVWhIVDRc/3nCGTzTqiECAryhVSAXAaaC/o+455Qx57h0yfkqc4ktw==}
 
-  '@cloud-ru/ds-figma-variables@3.1.6':
-    resolution: {integrity: sha512-C56xsbb6brxSrQU7rVeg4KhYnTpggcCoBLOmwsQCWwGv/aSTYGr9vMWZ8l8ZtQarkmXIzs6M7cBl3ZdGQhG71w==}
+  '@cloud-ru/ds-figma-variables@3.1.5':
+    resolution: {integrity: sha512-bbEySvb+7EGfVWHJgo9P+4cG2Ir8HEv3rUcRIXU5ROnbLDP9yqGU/uVgWcgtdBFlYLEmOEpJvTMYScQ6hjlNWA==}
 
   '@cloud-ru/ds-icon-predefined@2.0.1':
     resolution: {integrity: sha512-9Y4qJij51ttkmeLOtK+oSfxWV+oXIbBNOdo42AF7n3f/ANYVlX0X0uTQI1BM4XKRjl4aGqtiIi2nRHRM2O95ig==}
@@ -5921,7 +5921,7 @@ snapshots:
       - react
       - react-dom
 
-  '@cloud-ru/ds-figma-variables@3.1.6': {}
+  '@cloud-ru/ds-figma-variables@3.1.5': {}
 
   '@cloud-ru/ds-icon-predefined@2.0.1(react@18.3.1)':
     dependencies:
