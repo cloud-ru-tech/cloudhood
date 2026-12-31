@@ -5,15 +5,6 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths:
-      - package.json
-      - pnpm-lock.yaml
-      - .npmrc
-      - pnpm-workspace.yaml
-      - .node-version
-      - .github/workflows/security-vulnerabilities.yml
-      - .github/security/**
-      - scripts/security/**
   schedule:
     - cron: '23 3 * * *'
   workflow_dispatch:
@@ -55,6 +46,14 @@ jobs:
         with:
           node-version: 20
 
+      - name: Install lockfile parser and test policy
+        run: |
+          python3 -m venv "$RUNNER_TEMP/security-env"
+          source "$RUNNER_TEMP/security-env/bin/activate"
+          echo "$RUNNER_TEMP/security-env/bin" >> "$GITHUB_PATH"
+          python3 -I -m pip install --only-binary=:all: --no-deps PyYAML==6.0.3
+          node --test scripts/security/tests/*.test.mjs
+
       - name: Create report directories and PR baseline
         shell: bash
         env:
@@ -64,6 +63,13 @@ jobs:
           set -euo pipefail
           mkdir -p reports/baseline/source
           if [ "$EVENT_NAME" = 'pull_request' ]; then
+            git show "$BASE_SHA:.github/security/vulnerability-exceptions.json" > reports/base-exceptions.json
+            if git cat-file -e "$BASE_SHA:.github/security/security-policy.json"; then
+              git show "$BASE_SHA:.github/security/security-policy.json" > reports/base-policy.json
+            else
+              # First rollout, before the policy file exists on main.
+              echo '{"runtime":{"block":["HIGH","CRITICAL"],"warn":["MODERATE"]},"unknown":{"block":["HIGH","CRITICAL"],"warn":["MODERATE"]},"build":{"block":["CRITICAL"],"warn":["HIGH"]}}' > reports/base-policy.json
+            fi
             git show "$BASE_SHA:package.json" > reports/baseline/source/package.json
             git show "$BASE_SHA:pnpm-lock.yaml" > reports/baseline/source/pnpm-lock.yaml
             git show "$BASE_SHA:.npmrc" > reports/baseline/source/.npmrc 2>/dev/null || true
@@ -163,7 +169,7 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = 'pull_request' ]; then
-            node scripts/security/aggregate-vulnerabilities.mjs --reports-dir reports --baseline-dir reports/baseline --event-name "$GITHUB_EVENT_NAME"
+            node scripts/security/aggregate-vulnerabilities.mjs --reports-dir reports --baseline-dir reports/baseline --policy reports/base-policy.json --exceptions reports/base-exceptions.json --event-name "$GITHUB_EVENT_NAME"
           else
             node scripts/security/aggregate-vulnerabilities.mjs --reports-dir reports --event-name "$GITHUB_EVENT_NAME"
           fi

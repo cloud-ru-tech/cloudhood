@@ -32,11 +32,14 @@ jobs:
         # v4.7.3
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec
         with:
+          # The multi-source job enforces the version-aware policy on main.
+          warn-only: ${{ github.base_ref == 'main' }}
           fail-on-severity: high
           fail-on-scopes: runtime, development, unknown
           comment-summary-in-pr: on-failure
 
       - name: Fail if HIGH or CRITICAL vulnerabilities exist
+        if: github.base_ref != 'main'
         shell: bash
         run: |
           pnpm audit --audit-level high
