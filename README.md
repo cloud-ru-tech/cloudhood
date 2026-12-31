@@ -34,6 +34,7 @@ Header overrides are managed through a Chrome extension popup (React application
 - **[Project Map](PROJECT_MAP.md)** - Detailed architecture and project structure overview
 - **[Architecture Diagrams](ARCHITECTURE_DIAGRAMS.md)** - Visual schemas of architecture and data flows
 - **[Developer Guide](DEVELOPER_GUIDE.md)** - Complete developer handbook
+- **[Dependency security policy](docs/security-policy.md)** - Runtime and build checks in CI
 
 ## 🚀 Quick Start
 
